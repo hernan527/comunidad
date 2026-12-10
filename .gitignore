@@ -20,6 +20,7 @@ build/
 .env.local
 .env.dokploy
 .env.*.local
+.env.backup
 .env.development
 .env.production
 server/.env
