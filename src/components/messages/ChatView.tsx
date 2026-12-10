@@ -1,3 +1,4 @@
+import { t } from '@/lib/locale';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { ArrowLeft, Loader2, AlertCircle } from 'lucide-react';
 import { getConversationMessages, sendMessage, markConversationAsRead, getMessageById } from '../../services/message';
@@ -53,7 +54,7 @@ export default function ChatView({ conversation, onBack }: ChatViewProps) {
       }
     } catch (err) {
       console.error('Error loading messages:', err);
-      setError('Failed to load messages');
+      setError(t("Failed to load messages"));
     } finally {
       if (showLoading) {
         setIsLoading(false);
@@ -200,7 +201,7 @@ export default function ChatView({ conversation, onBack }: ChatViewProps) {
       console.error('Error sending message:', err);
       // Remove optimistic message on error
       setMessages(prev => prev.filter(m => m.id !== optimisticMessage.id));
-      setError('Failed to send message. Please try again.');
+      setError(t("Failed to send message. Please try again."));
     }
   };
 
@@ -277,7 +278,7 @@ export default function ChatView({ conversation, onBack }: ChatViewProps) {
         ) : messages.length === 0 ? (
           <div className="flex items-center justify-center h-full text-center">
             <p className="text-sm text-surface-500 dark:text-surface-400">
-              No messages yet. Start the conversation!
+              {t("No messages yet. Start the conversation!")}
             </p>
           </div>
         ) : (

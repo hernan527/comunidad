@@ -1,3 +1,4 @@
+import { t } from '@/lib/locale';
 interface OnlineIndicatorProps {
     isOnline: boolean;
     size?: 'sm' | 'md' | 'lg';
@@ -25,7 +26,7 @@ export default function OnlineIndicator({
             />
             {showLabel && (
                 <span className={`text-xs ${isOnline ? 'text-green-600 dark:text-green-400' : 'text-surface-400 dark:text-surface-500'}`}>
-                    {isOnline ? 'Online' : 'Offline'}
+                    {isOnline ? t("Online") : t("Offline")}
                 </span>
             )}
         </div>

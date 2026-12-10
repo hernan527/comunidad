@@ -1,3 +1,4 @@
+import { t, localizedError } from '@/lib/locale';
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Lock, Globe, Upload, Loader2, Crown, Users } from 'lucide-react';
@@ -164,7 +165,7 @@ export default function CreateGroupModal({
             onClose();
         } catch (err) {
             console.error('Error saving group:', err);
-            setError(err instanceof Error ? err.message : 'Failed to save group');
+            setError(localizedError(err, "Failed to save group"));
         } finally {
             setIsSubmitting(false);
         }
@@ -178,7 +179,7 @@ export default function CreateGroupModal({
                 {/* Header */}
                 <div className="flex items-center justify-between p-6 border-b border-surface-100 dark:border-surface-700">
                     <h2 className="text-xl font-semibold text-surface-900 dark:text-surface-50">
-                        {isEditing ? 'Edit Classroom' : 'Create New Classroom'}
+                        {isEditing ? t("Edit Classroom") : t("Create New Classroom")}
                     </h2>
                     <button
                         onClick={onClose}
@@ -199,13 +200,13 @@ export default function CreateGroupModal({
                     {/* Cover image upload */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Cover Image
+                            {t("Cover Image")}
                         </label>
                         <div className="relative h-32 bg-surface-100 dark:bg-surface-800 rounded-lg overflow-hidden">
                             {coverPreview ? (
                                 <img
                                     src={coverPreview}
-                                    alt="Cover preview"
+                                    alt={t("Cover preview")}
                                     className="w-full h-full object-cover"
                                 />
                             ) : (
@@ -225,14 +226,14 @@ export default function CreateGroupModal({
                     {/* Avatar upload */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Classroom Avatar
+                            {t("Classroom Avatar")}
                         </label>
                         <div className="flex items-center gap-4">
                             <div className="relative w-20 h-20 bg-surface-100 dark:bg-surface-800 rounded-xl overflow-hidden">
                                 {avatarPreview ? (
                                     <img
                                         src={avatarPreview}
-                                        alt="Avatar preview"
+                                        alt={t("Avatar preview")}
                                         className="w-full h-full object-cover"
                                     />
                                 ) : (
@@ -248,7 +249,7 @@ export default function CreateGroupModal({
                                 />
                             </div>
                             <p className="text-sm text-surface-500 dark:text-surface-400">
-                                Click to upload a classroom avatar
+                                {t("Click to upload a classroom avatar")}
                             </p>
                         </div>
                     </div>
@@ -256,14 +257,14 @@ export default function CreateGroupModal({
                     {/* Classroom name */}
                     <div>
                         <label htmlFor="name" className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Classroom Name *
+                            {t("Classroom Name *")}
                         </label>
                         <input
                             type="text"
                             id="name"
                             value={name}
                             onChange={(e) => setName(e.target.value)}
-                            placeholder="e.g., JavaScript Developers"
+                            placeholder={t("e.g., JavaScript Developers")}
                             className="w-full px-4 py-2.5 border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             required
                             minLength={2}
@@ -297,13 +298,13 @@ export default function CreateGroupModal({
                     {/* Description */}
                     <div>
                         <label htmlFor="description" className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Description
+                            {t("Description")}
                         </label>
                         <textarea
                             id="description"
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
-                            placeholder="What is this classroom about?"
+                            placeholder={t("What is this classroom about?")}
                             rows={3}
                             className="w-full px-4 py-2.5 border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
                         />
@@ -312,7 +313,7 @@ export default function CreateGroupModal({
                     {/* Privacy toggle */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-3">
-                            Privacy
+                            {t("Privacy")}
                         </label>
                         <div className="flex gap-3">
                             <button
@@ -326,9 +327,9 @@ export default function CreateGroupModal({
                                 <Globe className={`w-5 h-5 ${!isPrivate ? 'text-primary-600 dark:text-primary-400' : 'text-surface-400 dark:text-surface-500'}`} />
                                 <div className="text-left">
                                     <p className={`font-medium ${!isPrivate ? 'text-primary-900 dark:text-primary-100' : 'text-surface-700 dark:text-surface-300'}`}>
-                                        Public
+                                        {t("Public")}
                                     </p>
-                                    <p className="text-xs text-surface-500 dark:text-surface-400">Anyone can find and join</p>
+                                    <p className="text-xs text-surface-500 dark:text-surface-400">{t("Anyone can find and join")}</p>
                                 </div>
                             </button>
                             <button
@@ -342,9 +343,9 @@ export default function CreateGroupModal({
                                 <Lock className={`w-5 h-5 ${isPrivate ? 'text-primary-600 dark:text-primary-400' : 'text-surface-400 dark:text-surface-500'}`} />
                                 <div className="text-left">
                                     <p className={`font-medium ${isPrivate ? 'text-primary-900 dark:text-primary-100' : 'text-surface-700 dark:text-surface-300'}`}>
-                                        Private
+                                        {t("Private")}
                                     </p>
-                                    <p className="text-xs text-surface-500 dark:text-surface-400">Invite only</p>
+                                    <p className="text-xs text-surface-500 dark:text-surface-400">{t("Invite only")}</p>
                                 </div>
                             </button>
                         </div>
@@ -353,7 +354,7 @@ export default function CreateGroupModal({
                     {/* Access Type toggle (Free/Premium) */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-3">
-                            Access Type
+                            {t("Access Type")}
                         </label>
                         <div className="flex gap-3">
                             <button
@@ -367,9 +368,9 @@ export default function CreateGroupModal({
                                 <Users className={`w-5 h-5 ${!isPremiumGroup ? 'text-primary-600 dark:text-primary-400' : 'text-surface-400 dark:text-surface-500'}`} />
                                 <div className="text-left">
                                     <p className={`font-medium ${!isPremiumGroup ? 'text-primary-900 dark:text-primary-100' : 'text-surface-700 dark:text-surface-300'}`}>
-                                        Free Access
+                                        {t("Free Access")}
                                     </p>
-                                    <p className="text-xs text-surface-500 dark:text-surface-400">All members can join</p>
+                                    <p className="text-xs text-surface-500 dark:text-surface-400">{t("All members can join")}</p>
                                 </div>
                             </button>
                             <button
@@ -383,9 +384,9 @@ export default function CreateGroupModal({
                                 <Crown className={`w-5 h-5 ${isPremiumGroup ? 'text-amber-600 dark:text-amber-400' : 'text-surface-400 dark:text-surface-500'}`} />
                                 <div className="text-left">
                                     <p className={`font-medium ${isPremiumGroup ? 'text-amber-900 dark:text-amber-100' : 'text-surface-700 dark:text-surface-300'}`}>
-                                        Premium Only
+                                        {t("Premium Only")}
                                     </p>
-                                    <p className="text-xs text-surface-500 dark:text-surface-400">Premium members only</p>
+                                    <p className="text-xs text-surface-500 dark:text-surface-400">{t("Premium members only")}</p>
                                 </div>
                             </button>
                         </div>
@@ -398,7 +399,7 @@ export default function CreateGroupModal({
                             onClick={onClose}
                             className="flex-1 px-4 py-2.5 border border-surface-200 dark:border-surface-700 rounded-lg text-surface-700 dark:text-surface-300 font-medium hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors"
                         >
-                            Cancel
+                            {t("Cancel")}
                         </button>
                         <button
                             type="submit"
@@ -406,7 +407,7 @@ export default function CreateGroupModal({
                             className="flex-1 px-4 py-2.5 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                         >
                             {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
-                            {isEditing ? 'Save Changes' : 'Create Classroom'}
+                            {isEditing ? t("Save Changes") : t("Create Classroom")}
                         </button>
                     </div>
                 </form>

@@ -1,3 +1,4 @@
+import { t } from '@/lib/locale';
 import { useState } from 'react';
 import { ChevronUp } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
@@ -68,10 +69,10 @@ export default function ShowcaseVoteButton({
                     ${!user ? 'opacity-50 cursor-not-allowed' : ''}
                     ${className}
                 `}
-                title={!user ? 'Sign in to vote' : localHasVoted ? 'Remove vote' : 'Upvote'}
+                title={!user ? t("Sign in to vote") : localHasVoted ? t("Remove vote") : t("Upvote")}
             >
                 <ChevronUp className="w-5 h-5 flex-shrink-0" />
-                <span className="font-semibold">{localHasVoted ? 'Upvoted' : 'Upvote'}</span>
+                <span className="font-semibold">{localHasVoted ? t("Upvoted") : t("Upvote")}</span>
                 <span className="font-semibold">·</span>
                 <span className="font-semibold">{localVoteCount}</span>
             </button>
@@ -104,7 +105,7 @@ export default function ShowcaseVoteButton({
                 ${!user ? 'opacity-50 cursor-not-allowed' : ''}
                 ${className}
             `}
-            title={!user ? 'Sign in to vote' : localHasVoted ? 'Remove vote' : 'Upvote'}
+            title={!user ? t("Sign in to vote") : localHasVoted ? t("Remove vote") : t("Upvote")}
         >
             <ChevronUp className={`${iconSizes[size]} ${localHasVoted ? 'text-primary-600 dark:text-primary-400' : ''}`} />
             <span className="font-semibold">{localVoteCount}</span>

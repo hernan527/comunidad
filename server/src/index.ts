@@ -14,6 +14,8 @@ import { backupRouter } from './routes/backup.js';
 import { activationApiRouter } from './routes/activation-api.js';
 import { uploadRouter } from './routes/upload.js';
 import { liveRoomRouter } from './routes/live-room.js';
+import { startSaludokWebhookWorker } from './services/saludok-webhook.js';
+import { receiveSaludokStatus, saludokRouter } from './routes/saludok.js';
 import { siteSettingsRouter } from './routes/site-settings.js';
 import { initRedis, closeRedis, isRedisAvailable, isRedisConfigured } from './lib/redis.js';
 import {
@@ -115,6 +117,7 @@ app.use('/api/webhooks/stripe', express.raw({ type: 'application/json' }), strip
 // Body parsing
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 app.use(express.json({ limit: '1mb' }));
+app.post('/api/saludok/webhooks/status', receiveSaludokStatus);
 app.use('/api', enforceAccountStatus);
 
 // Auth rate limiting (stricter for password reset to prevent abuse)
@@ -138,6 +141,7 @@ app.use('/api/backup', backupRouter);
 app.use('/api/activations', adminLimiter, activationApiRouter);
 app.use('/api/upload', uploadRouter);
 app.use('/api/site-settings', siteSettingsRouter);
+app.use('/api/saludok', saludokRouter);
 
 app.use('/api/live-room', liveRoomRouter);
 
@@ -164,6 +168,7 @@ async function startServer() {
   await initRedis();
   console.log(`[Cache] Redis available: ${isRedisAvailable()}`);
 
+  const stopSaludokWebhookWorker = startSaludokWebhookWorker();
   const server = app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
     console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
@@ -173,9 +178,10 @@ async function startServer() {
   // Graceful shutdown handler
   async function gracefulShutdown(signal: string) {
     console.log(`${signal} received, shutting down gracefully...`);
+    const webhookStopped = stopSaludokWebhookWorker();
     server.close(async () => {
       console.log('HTTP server closed');
-      await closeRedis();
+      await Promise.all([webhookStopped, closeRedis()]);
       process.exit(0);
     });
     // Force exit if server hasn't closed in 8 seconds

@@ -1,3 +1,4 @@
+import { t, localizedError } from '@/lib/locale';
 import { useState, useEffect } from 'react';
 import { X, Loader2, Check, AlertCircle, Shield, CheckCircle } from 'lucide-react';
 import { supabase } from '@/services/supabase';
@@ -55,7 +56,7 @@ export default function TwoFactorSetupModal({ isOpen, onClose, onSuccess }: TwoF
             setQrCode(data.totp.qr_code);
             setStep('scan');
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Failed to setup 2FA');
+            setError(localizedError(err, "Failed to setup 2FA"));
         } finally {
             setIsLoading(false);
         }
@@ -63,7 +64,7 @@ export default function TwoFactorSetupModal({ isOpen, onClose, onSuccess }: TwoF
 
     const verifyCode = async () => {
         if (verificationCode.length !== 6) {
-            setError('Please enter a 6-digit code');
+            setError(t("Please enter a 6-digit code"));
             return;
         }
 
@@ -88,7 +89,7 @@ export default function TwoFactorSetupModal({ isOpen, onClose, onSuccess }: TwoF
             }
             setStep('complete');
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Failed to verify code');
+            setError(localizedError(err, "Failed to verify code"));
         } finally {
             setIsLoading(false);
         }
@@ -123,14 +124,14 @@ export default function TwoFactorSetupModal({ isOpen, onClose, onSuccess }: TwoF
                             <Shield className="w-5 h-5 text-green-600 dark:text-green-400" />
                         </div>
                         <h2 id="two-factor-setup-title" className="text-lg font-semibold text-surface-900 dark:text-surface-100">
-                            Setup Two-Factor Authentication
+                            {t("Setup Two-Factor Authentication")}
                         </h2>
                     </div>
                     {step !== 'complete' && (
                         <button
                             onClick={handleClose}
                             disabled={isLoading}
-                            aria-label="Close two-factor authentication setup"
+                            aria-label={t("Close two-factor authentication setup")}
                             className="p-2 text-surface-500 hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
                         >
                             <X className="w-5 h-5" />
@@ -156,26 +157,25 @@ export default function TwoFactorSetupModal({ isOpen, onClose, onSuccess }: TwoF
                                     <Shield className="w-8 h-8 text-green-600 dark:text-green-400" />
                                 </div>
                                 <h3 className="text-lg font-medium text-surface-900 dark:text-surface-100 mb-2">
-                                    Add an Extra Layer of Security
+                                    {t("Add an Extra Layer of Security")}
                                 </h3>
                                 <p className="text-surface-500 dark:text-surface-400">
-                                    Two-factor authentication adds an additional layer of security to your account
-                                    by requiring a code from your authenticator app when you sign in.
+                                    {t("Two-factor authentication adds an additional layer of security to your account by requiring a code from your authenticator app when you sign in.")}
                                 </p>
                             </div>
 
                             <div className="bg-surface-50 dark:bg-surface-800 rounded-lg p-4">
                                 <h4 className="font-medium text-surface-900 dark:text-surface-100 mb-2">
-                                    You'll need:
+                                    {t("You'll need:")}
                                 </h4>
                                 <ul className="space-y-2 text-sm text-surface-600 dark:text-surface-400">
                                     <li className="flex items-center gap-2">
                                         <Check className="w-4 h-4 text-green-500" />
-                                        An authenticator app (Google Authenticator, Authy, etc.)
+                                        {t("An authenticator app (Google Authenticator, Authy, etc.)")}
                                     </li>
                                     <li className="flex items-center gap-2">
                                         <Check className="w-4 h-4 text-green-500" />
-                                        Your phone nearby to scan a QR code
+                                        {t("Your phone nearby to scan a QR code")}
                                     </li>
                                 </ul>
                             </div>
@@ -188,10 +188,10 @@ export default function TwoFactorSetupModal({ isOpen, onClose, onSuccess }: TwoF
                                 {isLoading ? (
                                     <>
                                         <Loader2 className="w-5 h-5 animate-spin" />
-                                        <span>Setting up...</span>
+                                        <span>{t("Setting up...")}</span>
                                     </>
                                 ) : (
-                                    <span>Get Started</span>
+                                    <span>{t("Get Started")}</span>
                                 )}
                             </button>
                         </div>
@@ -202,10 +202,10 @@ export default function TwoFactorSetupModal({ isOpen, onClose, onSuccess }: TwoF
                         <div className="space-y-6">
                             <div className="text-center">
                                 <h3 className="text-lg font-medium text-surface-900 dark:text-surface-100 mb-2">
-                                    Scan QR Code
+                                    {t("Scan QR Code")}
                                 </h3>
                                 <p className="text-surface-500 dark:text-surface-400 text-sm">
-                                    Open your authenticator app and scan this QR code
+                                    {t("Open your authenticator app and scan this QR code")}
                                 </p>
                             </div>
 
@@ -214,7 +214,7 @@ export default function TwoFactorSetupModal({ isOpen, onClose, onSuccess }: TwoF
                                 <div className="p-4 bg-white rounded-lg border border-surface-200 dark:border-surface-700">
                                     <img
                                         src={qrCode}
-                                        alt="QR Code"
+                                        alt={t("QR Code")}
                                         className="w-48 h-48"
                                     />
                                 </div>
@@ -223,7 +223,7 @@ export default function TwoFactorSetupModal({ isOpen, onClose, onSuccess }: TwoF
                             {/* Manual entry option */}
                             <div className="bg-surface-50 dark:bg-surface-800 rounded-lg p-4">
                                 <p className="text-xs text-surface-500 dark:text-surface-400 mb-2">
-                                    Can't scan? Enter this code manually:
+                                    {t("Can't scan? Enter this code manually:")}
                                 </p>
                                 <code className="block px-3 py-2 bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-700 rounded text-sm font-mono break-all">
                                     {secret}
@@ -234,7 +234,7 @@ export default function TwoFactorSetupModal({ isOpen, onClose, onSuccess }: TwoF
                                 onClick={() => setStep('verify')}
                                 className="w-full px-4 py-3 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition-colors"
                             >
-                                Continue
+                                {t("Continue")}
                             </button>
                         </div>
                     )}
@@ -244,17 +244,17 @@ export default function TwoFactorSetupModal({ isOpen, onClose, onSuccess }: TwoF
                         <div className="space-y-6">
                             <div className="text-center">
                                 <h3 className="text-lg font-medium text-surface-900 dark:text-surface-100 mb-2">
-                                    Enter Verification Code
+                                    {t("Enter Verification Code")}
                                 </h3>
                                 <p className="text-surface-500 dark:text-surface-400 text-sm">
-                                    Enter the 6-digit code from your authenticator app
+                                    {t("Enter the 6-digit code from your authenticator app")}
                                 </p>
                             </div>
 
                             <div>
                                 <input
                                     type="text"
-                                    aria-label="Six-digit authenticator code"
+                                    aria-label={t("Six-digit authenticator code")}
                                     inputMode="numeric"
                                     autoComplete="one-time-code"
                                     value={verificationCode}
@@ -274,7 +274,7 @@ export default function TwoFactorSetupModal({ isOpen, onClose, onSuccess }: TwoF
                                     onClick={() => setStep('scan')}
                                     className="flex-1 px-4 py-3 border border-surface-300 dark:border-surface-600 text-surface-700 dark:text-surface-300 rounded-lg font-medium hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors"
                                 >
-                                    Back
+                                    {t("Back")}
                                 </button>
                                 <button
                                     onClick={verifyCode}
@@ -284,10 +284,10 @@ export default function TwoFactorSetupModal({ isOpen, onClose, onSuccess }: TwoF
                                     {isLoading ? (
                                         <>
                                             <Loader2 className="w-5 h-5 animate-spin" />
-                                            <span>Verifying...</span>
+                                            <span>{t("Verifying...")}</span>
                                         </>
                                     ) : (
-                                        <span>Verify</span>
+                                        <span>{t("Verify")}</span>
                                     )}
                                 </button>
                             </div>
@@ -302,10 +302,10 @@ export default function TwoFactorSetupModal({ isOpen, onClose, onSuccess }: TwoF
                                     <CheckCircle className="w-8 h-8 text-green-600 dark:text-green-400" />
                                 </div>
                                 <h3 className="text-lg font-medium text-surface-900 dark:text-surface-100 mb-2">
-                                    Two-Factor Authentication Enabled
+                                    {t("Two-Factor Authentication Enabled")}
                                 </h3>
                                 <p className="text-surface-500 dark:text-surface-400 text-sm">
-                                    Future sign-ins require a code from your authenticator app. Keep access to the app and contact an administrator if you lose your device.
+                                    {t("Future sign-ins require a code from your authenticator app. Keep access to the app and contact an administrator if you lose your device.")}
                                 </p>
                             </div>
 
@@ -314,7 +314,7 @@ export default function TwoFactorSetupModal({ isOpen, onClose, onSuccess }: TwoF
                                 className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition-colors"
                             >
                                 <Check className="w-5 h-5" />
-                                <span>Done</span>
+                                <span>{t("Done")}</span>
                             </button>
                         </div>
                     )}

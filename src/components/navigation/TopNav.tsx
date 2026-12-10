@@ -1,3 +1,4 @@
+import { copy, t } from '@/lib/locale';
 import { useState, useEffect, useCallback, memo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
@@ -10,6 +11,7 @@ import {
     MessageSquare,
     Home,
     Users,
+    UserPlus,
     BookOpen,
     Calendar,
     Trophy,
@@ -48,15 +50,16 @@ interface NavTab {
 
 // Mobile navigation tabs (matches SideNav items)
 const navTabs: NavTab[] = [
-    { name: 'Community', href: '/', icon: Home },
-    { name: 'Explore', href: '/explore', icon: Compass },
-    { name: 'Classrooms', href: '/classrooms', icon: BookOpen },
-    { name: 'Showcase', href: '/showcase', icon: Rocket },
-    { name: 'Calendar', href: '/calendar', icon: Calendar, premiumOnly: true },
-    { name: 'Members', href: '/members', icon: Users },
-    { name: 'Leaderboard', href: '/leaderboard', icon: Trophy },
-    { name: 'Messages', href: '/messages', icon: MessageSquare, premiumOnly: true },
-    { name: 'Guide', href: '/guide', icon: HelpCircle },
+    { name: t("Community"), href: '/', icon: Home },
+    { name: t("Explore"), href: '/explore', icon: Compass },
+    { name: t("Classrooms"), href: '/classrooms', icon: BookOpen },
+    { name: t("Showcase"), href: '/showcase', icon: Rocket },
+    { name: t("Calendar"), href: '/calendar', icon: Calendar, premiumOnly: true },
+    { name: t("Members"), href: '/members', icon: Users },
+    { name: copy.memberReferrals, href: '/referrals', icon: UserPlus },
+    { name: t("Leaderboard"), href: '/leaderboard', icon: Trophy },
+    { name: t("Messages"), href: '/messages', icon: MessageSquare, premiumOnly: true },
+    { name: t("Guide"), href: '/guide', icon: HelpCircle },
 ];
 
 function TopNav() {
@@ -151,7 +154,7 @@ function TopNav() {
 
                     {/* Search bar - Desktop (takes more space now) */}
                     <div className="hidden md:flex flex-1 max-w-full lg:max-w-4xl">
-                        <GlobalSearch className="w-full" placeholder="Search members, posts, classrooms..." />
+                        <GlobalSearch className="w-full" placeholder={t("Search members, posts, classrooms...")} />
                     </div>
 
                     {/* Right section */}
@@ -159,6 +162,8 @@ function TopNav() {
                         {/* Search button - Mobile */}
                         <button
                             onClick={() => setIsSearchOpen(!isSearchOpen)}
+                            aria-label={t("Search")}
+                            aria-expanded={isSearchOpen}
                             className="md:hidden p-2 rounded-lg text-surface-600 dark:text-surface-400 hover:bg-surface-100 dark:hover:bg-surface-800"
                         >
                             <Search className="w-5 h-5" />
@@ -171,7 +176,7 @@ function TopNav() {
                                 ? 'text-surface-600 dark:text-surface-400 hover:bg-surface-100 dark:hover:bg-surface-800'
                                 : 'text-surface-400 dark:text-surface-500 hover:bg-amber-50 dark:hover:bg-amber-900/20'
                             }`}
-                            title={isPremium ? "Messages" : "Messages (Premium)"}
+                            title={isPremium ? t("Messages") : t("Messages (Premium)")}
                         >
                             <MessageSquare className="w-5 h-5" />
                             {isPremium ? (
@@ -207,13 +212,13 @@ function TopNav() {
                             <Link
                                 to="/live"
                                 className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-colors animate-pulse"
-                                title="A live session is happening now!"
+                                title={t("A live session is happening now!")}
                             >
                                 <span className="relative flex h-2 w-2">
                                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
                                     <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
                                 </span>
-                                LIVE
+                                {t("LIVE")}
                             </Link>
                         )}
 
@@ -221,7 +226,7 @@ function TopNav() {
                         <button
                             onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
                             className="p-2 rounded-lg text-surface-600 dark:text-surface-400 hover:bg-surface-100 dark:hover:bg-surface-800"
-                            title={resolvedTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                            title={resolvedTheme === 'dark' ? t("Switch to light mode") : t("Switch to dark mode")}
                         >
                             {resolvedTheme === 'dark' ? (
                                 <Sun className="w-5 h-5" />
@@ -262,7 +267,7 @@ function TopNav() {
                                             {isPremium && <ProBadge size="xs" />}
                                             <div className="flex items-center gap-2">
                                                 <p className="font-medium text-surface-900 dark:text-surface-50">
-                                                    {profile?.display_name || 'User'}
+                                                    {profile?.display_name || t("User")}
                                                 </p>
                                             </div>
                                             <p className="text-xs text-surface-500 dark:text-surface-400">
@@ -276,7 +281,7 @@ function TopNav() {
                                                 onClick={() => setIsProfileMenuOpen(false)}
                                             >
                                                 <User className="w-4 h-4" />
-                                                <span>Profile</span>
+                                                <span>{t("Profile")}</span>
                                             </Link>
                                             <Link
                                                 to="/settings"
@@ -284,7 +289,7 @@ function TopNav() {
                                                 onClick={() => setIsProfileMenuOpen(false)}
                                             >
                                                 <Settings className="w-4 h-4" />
-                                                <span>Settings</span>
+                                                <span>{t("Settings")}</span>
                                             </Link>
                                             <Link
                                                 to="/guide"
@@ -292,7 +297,7 @@ function TopNav() {
                                                 onClick={() => setIsProfileMenuOpen(false)}
                                             >
                                                 <HelpCircle className="w-4 h-4" />
-                                                <span>Guide</span>
+                                                <span>{t("Guide")}</span>
                                             </Link>
                                             {profile?.role && ['admin', 'superadmin', 'moderator'].includes(profile.role) && (
                                                 <Link
@@ -301,7 +306,7 @@ function TopNav() {
                                                     onClick={() => setIsProfileMenuOpen(false)}
                                                 >
                                                     <Shield className="w-4 h-4" />
-                                                    <span>Admin Panel</span>
+                                                    <span>{t("Admin Panel")}</span>
                                                 </Link>
                                             )}
                                         </div>
@@ -311,7 +316,7 @@ function TopNav() {
                                                 className="dropdown-item text-error w-full"
                                             >
                                                 <LogOut className="w-4 h-4" />
-                                                <span>Sign out</span>
+                                                <span>{t("Sign out")}</span>
                                             </button>
                                         </div>
                                     </div>
@@ -322,6 +327,9 @@ function TopNav() {
                         {/* Mobile menu button */}
                         <button
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                            aria-expanded={isMobileMenuOpen}
+                            aria-controls="mobile-navigation"
+                            aria-label={copy.mobileNavigation}
                             className="lg:hidden p-2 rounded-lg text-surface-600 dark:text-surface-400 hover:bg-surface-100 dark:hover:bg-surface-800"
                         >
                             {isMobileMenuOpen ? (
@@ -338,7 +346,7 @@ function TopNav() {
                     <div className="md:hidden py-3 border-t border-surface-100 dark:border-surface-700">
                         <GlobalSearch
                             className="w-full"
-                            placeholder="Search members, posts, classrooms..."
+                            placeholder={t("Search members, posts, classrooms...")}
                             autoFocus
                             onClose={() => setIsSearchOpen(false)}
                         />
@@ -347,7 +355,7 @@ function TopNav() {
 
                 {/* Mobile navigation menu */}
                 {isMobileMenuOpen && (
-                    <nav className="lg:hidden py-3 border-t border-surface-100 dark:border-surface-700">
+                    <nav id="mobile-navigation" className="lg:hidden max-h-[75dvh] overflow-y-auto py-3 border-t border-surface-100 dark:border-surface-700">
                         <div className="flex flex-col gap-1">
                             {navTabs.map((tab) => {
                                 const isActive = location.pathname === tab.href;
@@ -387,6 +395,16 @@ function TopNav() {
                                     </Link>
                                 );
                             })}
+                            {profile?.role && ['admin', 'superadmin', 'moderator'].includes(profile.role) && (
+                                <Link
+                                    to="/admin"
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium text-purple-600 dark:text-purple-400"
+                                >
+                                    <Shield className="w-5 h-5" />
+                                    {copy.adminPanel}
+                                </Link>
+                            )}
                         </div>
                     </nav>
                 )}

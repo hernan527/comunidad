@@ -1,7 +1,7 @@
+import { t, formatDistanceToNow } from '@/lib/locale';
 import { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, Calendar, MessageCircle, Users } from 'lucide-react';
-import { formatDistanceToNow } from 'date-fns';
 import { getPostById, PostWithDetails, getUserReactionsForItems } from '@/services';
 import { useAuth } from '@/contexts/AuthContext';
 import PostCard from '@/components/feed/PostCard';
@@ -21,7 +21,7 @@ export default function PostDetail() {
 
     const fetchPost = useCallback(async () => {
         if (!postId) {
-            setError('Post not found');
+            setError(t("Post not found"));
             setLoading(false);
             return;
         }
@@ -34,7 +34,7 @@ export default function PostDetail() {
             ]);
 
             if (!fetchedPost) {
-                setError('Post not found');
+                setError(t("Post not found"));
                 return;
             }
 
@@ -42,7 +42,7 @@ export default function PostDetail() {
             setUserReaction(reactions.get(postId) || null);
         } catch (err) {
             console.error('Error fetching post:', err);
-            setError('Failed to load post');
+            setError(t("Failed to load post"));
         } finally {
             setLoading(false);
         }
@@ -93,17 +93,17 @@ export default function PostDetail() {
                         className="flex items-center gap-2 text-surface-600 dark:text-surface-400 hover:text-surface-900 dark:hover:text-surface-100 mb-6 transition-colors"
                     >
                         <ArrowLeft className="w-5 h-5" />
-                        <span>Go back</span>
+                        <span>{t("Go back")}</span>
                     </button>
                     <div className="card p-8 shadow-none text-center">
                         <p className="text-surface-500 dark:text-surface-400 text-lg">
-                            {error || 'Post not found'}
+                            {error || t("Post not found")}
                         </p>
                         <button
                             onClick={() => navigate('/')}
                             className="mt-4 text-primary-600 dark:text-primary-400 hover:underline"
                         >
-                            Return to feed
+                            {t("Return to feed")}
                         </button>
                     </div>
                 </div>
@@ -117,7 +117,7 @@ export default function PostDetail() {
             <div className="hidden lg:block fixed top-16 right-0 w-80 h-[calc(100vh-4rem)] overflow-y-auto scrollbar-thin p-4 space-y-6 bg-white dark:bg-surface-900 border-l border-surface-200 dark:border-surface-800">
                 {/* Author card */}
                 <div className="card p-6 shadow-none">
-                    <h3 className="font-semibold text-surface-900 dark:text-surface-100 mb-4">Posted by</h3>
+                    <h3 className="font-semibold text-surface-900 dark:text-surface-100 mb-4">{t("Posted by")}</h3>
                     <Link
                         to={`/profile/${post.author.username}`}
                         className="flex items-center gap-3 group"
@@ -146,13 +146,13 @@ export default function PostDetail() {
                         to={`/profile/${post.author.username}`}
                         className="mt-4 block w-full text-center px-4 py-2 bg-surface-100 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-lg hover:bg-surface-200 dark:hover:bg-surface-700 transition-colors text-sm font-medium"
                     >
-                        View Profile
+                        {t("View Profile")}
                     </Link>
                 </div>
 
                 {/* Post info card */}
                 <div className="card p-6 shadow-none">
-                    <h3 className="font-semibold text-surface-900 dark:text-surface-100 mb-4">Post Info</h3>
+                    <h3 className="font-semibold text-surface-900 dark:text-surface-100 mb-4">{t("Post Info")}</h3>
                     <div className="space-y-3 text-sm">
                         <div className="flex items-center gap-2 text-surface-600 dark:text-surface-400">
                             <Calendar className="w-4 h-4" />
@@ -176,13 +176,13 @@ export default function PostDetail() {
                         </div>
                         <div className="flex items-center gap-2 text-surface-600 dark:text-surface-400">
                             <Users className="w-4 h-4" />
-                            <span>{post.reaction_counts.total} {post.reaction_counts.total === 1 ? 'reaction' : 'reactions'}</span>
+                            <span>{post.reaction_counts.total} {post.reaction_counts.total === 1 ? t("reaction") : t("reactions")}</span>
                         </div>
                     </div>
                 </div>
 
                 {/* Leaderboard card */}
-                <LeaderboardCard period={30} limit={5} title="Top Contributors" />
+                <LeaderboardCard period={30} limit={5} title={t("Top Contributors")} />
 
                 {/* Community Members Widget */}
                 <CommunityMembersWidget />
@@ -197,7 +197,7 @@ export default function PostDetail() {
                         className="flex items-center gap-2 text-surface-600 dark:text-surface-400 hover:text-surface-900 dark:hover:text-surface-100 transition-colors"
                     >
                         <ArrowLeft className="w-5 h-5" />
-                        <span>Back</span>
+                        <span>{t("Back")}</span>
                     </button>
 
                     {/* Post card with comments expanded by default */}

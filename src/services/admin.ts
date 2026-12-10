@@ -1,3 +1,4 @@
+import { t } from '@/lib/locale';
 /**
  * Admin Service
  * Handles all admin dashboard operations: user management, content moderation,
@@ -64,11 +65,11 @@ export interface BanDuration {
 }
 
 export const BAN_DURATIONS: BanDuration[] = [
-    { label: '1 Hour', value: '1 hour' },
-    { label: '24 Hours', value: '1 day' },
-    { label: '7 Days', value: '7 days' },
-    { label: '30 Days', value: '30 days' },
-    { label: 'Permanent', value: null },
+    { label: t("1 Hour"), value: '1 hour' },
+    { label: t("24 Hours"), value: '1 day' },
+    { label: t("7 Days"), value: '7 days' },
+    { label: t("30 Days"), value: '30 days' },
+    { label: t("Permanent"), value: null },
 ];
 
 // UserWithBanInfo is now just an alias for Profile since ban fields are in the Profile type

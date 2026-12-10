@@ -1,3 +1,4 @@
+import { t } from '@/lib/locale';
 import { useCallback, useEffect, useState } from 'react';
 import { Users, User } from 'lucide-react';
 import { getEventAttendees } from '../../services';
@@ -76,10 +77,10 @@ export default function AttendeeList({ eventId, filterStatus = 'all' }: Attendee
             {/* Filter tabs */}
             <div className="flex gap-2 mb-4 flex-wrap">
                 {[
-                    { key: 'all', label: 'All', count: statusCounts.all },
-                    { key: 'going', label: 'Going', count: statusCounts.going },
-                    { key: 'maybe', label: 'Maybe', count: statusCounts.maybe },
-                    { key: 'not_going', label: 'Can\'t Go', count: statusCounts.not_going },
+                    { key: 'all', label: t("All"), count: statusCounts.all },
+                    { key: 'going', label: t("Going"), count: statusCounts.going },
+                    { key: 'maybe', label: t("Maybe"), count: statusCounts.maybe },
+                    { key: 'not_going', label: t("Can't Go"), count: statusCounts.not_going },
                 ].map(({ key, label, count }) => (
                     <button
                         key={key}
@@ -101,7 +102,7 @@ export default function AttendeeList({ eventId, filterStatus = 'all' }: Attendee
             {filteredAttendees.length === 0 ? (
                 <div className="text-center py-8 text-gray-500 dark:text-gray-400">
                     <Users size={48} className="mx-auto mb-2 opacity-20" />
-                    <p>No attendees in this category yet</p>
+                    <p>{t("No attendees in this category yet")}</p>
                 </div>
             ) : (
                 <div className="space-y-2">
@@ -130,7 +131,7 @@ export default function AttendeeList({ eventId, filterStatus = 'all' }: Attendee
                                         {attendee.user?.display_name || 'Unknown User'}
                                     </p>
                                     {attendee.user?.is_online && (
-                                        <div className="w-2 h-2 bg-green-500 rounded-full" title="Online" />
+                                        <div className="w-2 h-2 bg-green-500 rounded-full" title={t("Online")} />
                                     )}
                                 </div>
                                 {attendee.user?.username && (

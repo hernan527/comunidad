@@ -1,3 +1,4 @@
+import { t, localizedError } from '@/lib/locale';
 import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { updateProfile, isUsernameAvailable, isValidUsername, isValidWebsite } from '@/services/profile';
@@ -37,10 +38,10 @@ import {
 type SettingsTab = 'profile' | 'account' | 'subscription' | 'notifications';
 
 const TABS: { id: SettingsTab; label: string; icon: typeof User }[] = [
-    { id: 'profile', label: 'Profile', icon: User },
-    { id: 'account', label: 'Account', icon: Shield },
-    { id: 'subscription', label: 'Subscription', icon: CreditCard },
-    { id: 'notifications', label: 'Notifications', icon: Bell },
+    { id: 'profile', label: t("Profile"), icon: User },
+    { id: 'account', label: t("Account"), icon: Shield },
+    { id: 'subscription', label: t("Subscription"), icon: CreditCard },
+    { id: 'notifications', label: t("Notifications"), icon: Bell },
 ];
 
 export default function Settings() {
@@ -125,12 +126,12 @@ export default function Settings() {
             });
             if (!response.ok) {
                 const body = await response.json().catch(() => ({}));
-                throw new Error(body.error || 'Account deletion failed.');
+                throw new Error(body.error || t("Account deletion failed."));
             }
             await signOut();
             window.location.assign('/login');
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Account deletion failed.');
+            setError(localizedError(err, "Account deletion failed."));
         } finally {
             setIsDeletingAccount(false);
         }
@@ -268,7 +269,7 @@ export default function Settings() {
             await refreshProfile();
         } catch (err) {
             console.error('Failed to upload cover photo:', err);
-            setError(err instanceof Error ? err.message : 'Failed to upload cover photo');
+            setError(localizedError(err, "Failed to upload cover photo"));
         } finally {
             setIsCoverUploading(false);
         }
@@ -296,27 +297,27 @@ export default function Settings() {
 
         // Validate
         if (!formData.display_name.trim()) {
-            setError('Display name is required');
+            setError(t("Display name is required"));
             return;
         }
 
         if (!isValidUsername(formData.username)) {
-            setError('Username must be 3-30 characters, letters, numbers, underscores, or hyphens only');
+            setError(t("Username must be 3-30 characters, letters, numbers, underscores, or hyphens only"));
             return;
         }
 
         if (usernameStatus === 'taken') {
-            setError('Username is already taken');
+            setError(t("Username is already taken"));
             return;
         }
 
         if (formData.website && !isValidWebsite(formData.website)) {
-            setError('Please enter a valid website URL');
+            setError(t("Please enter a valid website URL"));
             return;
         }
 
         if (formData.bio.length > 500) {
-            setError('Bio must be 500 characters or less');
+            setError(t("Bio must be 500 characters or less"));
             return;
         }
 
@@ -337,7 +338,7 @@ export default function Settings() {
             // Clear saved indicator after 3 seconds
             setTimeout(() => setIsSaved(false), 3000);
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Failed to update profile');
+            setError(localizedError(err, "Failed to update profile"));
         } finally {
             setIsLoading(false);
         }
@@ -357,10 +358,10 @@ export default function Settings() {
             <div className="mb-8">
                 <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100 flex items-center gap-3">
                     <SettingsIcon className="w-7 h-7 text-primary-600" />
-                    Settings
+                    {t("Settings")}
                 </h1>
                 <p className="text-surface-500 dark:text-surface-400 mt-1">
-                    Manage your account settings and preferences
+                    {t("Manage your account settings and preferences")}
                 </p>
             </div>
 
@@ -398,19 +399,19 @@ export default function Settings() {
                     {activeTab === 'profile' && (
                         <div className="card shadow-none p-6 sm:p-8">
                             <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100 mb-6">
-                                Profile Information
+                                {t("Profile Information")}
                             </h2>
 
                             {/* Cover Photo */}
                             <div className="mb-8 pb-8 border-b border-surface-200 dark:border-surface-700">
                                 <h3 className="font-medium text-surface-900 dark:text-surface-100 mb-3">
-                                    Cover Photo
+                                    {t("Cover Photo")}
                                 </h3>
                                 <div className="relative w-full h-48 rounded-xl overflow-hidden bg-gradient-to-br from-primary-400 to-primary-600">
                                     {coverUrl && (
                                         <img
                                             src={coverUrl}
-                                            alt="Cover"
+                                            alt={t("Cover")}
                                             className="w-full h-full object-cover"
                                         />
                                     )}
@@ -422,7 +423,7 @@ export default function Settings() {
                                     <div className="absolute bottom-3 right-3 flex gap-2">
                                         <label className="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 bg-white/90 dark:bg-surface-800/90 text-surface-700 dark:text-surface-200 text-sm font-medium rounded-lg hover:bg-white dark:hover:bg-surface-800 transition-colors">
                                             <ImageIcon className="w-4 h-4" />
-                                            <span>{coverUrl ? 'Change' : 'Upload'}</span>
+                                            <span>{coverUrl ? t("Change") : t("Upload")}</span>
                                             <input
                                                 type="file"
                                                 accept="image/jpeg,image/png,image/gif,image/webp"
@@ -438,13 +439,13 @@ export default function Settings() {
                                                 className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-red-500/90 text-white text-sm font-medium rounded-lg hover:bg-red-600 transition-colors"
                                             >
                                                 <Trash2 className="w-4 h-4" />
-                                                <span>Remove</span>
+                                                <span>{t("Remove")}</span>
                                             </button>
                                         )}
                                     </div>
                                 </div>
                                 <p className="text-sm text-surface-500 dark:text-surface-400 mt-2">
-                                    Recommended size: 1200x400px. JPG, PNG, GIF or WebP.
+                                    {t("Recommended size: 1200x400px. JPG, PNG, GIF or WebP.")}
                                 </p>
                             </div>
 
@@ -459,10 +460,10 @@ export default function Settings() {
                                 />
                                 <div>
                                     <h3 className="font-medium text-surface-900 dark:text-surface-100">
-                                        Profile Photo
+                                        {t("Profile Photo")}
                                     </h3>
                                     <p className="text-sm text-surface-500 dark:text-surface-400 mt-1">
-                                        Click to upload a new photo. JPG, PNG or GIF, max 5MB.
+                                        {t("Click to upload a new photo. JPG, PNG or GIF, max 5MB.")}
                                     </p>
                                 </div>
                             </div>
@@ -481,7 +482,7 @@ export default function Settings() {
                                 {isSaved && (
                                     <div className="p-3 bg-green-50 dark:bg-green-900/30 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-lg text-sm flex items-center gap-2">
                                         <Check className="w-4 h-4" />
-                                        <span>Profile saved successfully!</span>
+                                        <span>{t("Profile saved successfully!")}</span>
                                     </div>
                                 )}
 
@@ -490,7 +491,7 @@ export default function Settings() {
                                     {/* Display Name */}
                                     <div>
                                         <label htmlFor="display_name" className="label">
-                                            Display Name
+                                            {t("Display Name")}
                                         </label>
                                         <div className="relative">
                                             <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-surface-400" />
@@ -500,7 +501,7 @@ export default function Settings() {
                                                 type="text"
                                                 value={formData.display_name}
                                                 onChange={handleChange}
-                                                placeholder="Your name"
+                                                placeholder={t("Your name")}
                                                 required
                                                 maxLength={100}
                                                 className="input pl-10"
@@ -511,7 +512,7 @@ export default function Settings() {
                                     {/* Username */}
                                     <div>
                                         <label htmlFor="username" className="label">
-                                            Username
+                                            {t("Username")}
                                         </label>
                                         <div className="relative">
                                             <AtSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-surface-400" />
@@ -544,7 +545,7 @@ export default function Settings() {
                                             </div>
                                         </div>
                                         <p className="text-xs text-surface-400 dark:text-surface-500 mt-1">
-                                            3-30 characters. Letters, numbers, underscores, and hyphens only.
+                                            {t("3-30 characters. Letters, numbers, underscores, and hyphens only.")}
                                         </p>
                                     </div>
                                 </div>
@@ -552,7 +553,7 @@ export default function Settings() {
                                 {/* Bio */}
                                 <div>
                                     <label htmlFor="bio" className="label">
-                                        Bio
+                                        {t("Bio")}
                                     </label>
                                     <div className="relative">
                                         <FileText className="absolute left-3 top-3 w-4 h-4 text-surface-400" />
@@ -561,7 +562,7 @@ export default function Settings() {
                                             name="bio"
                                             value={formData.bio}
                                             onChange={handleChange}
-                                            placeholder="Tell us about yourself..."
+                                            placeholder={t("Tell us about yourself...")}
                                             rows={4}
                                             maxLength={500}
                                             className="input pl-10 resize-none"
@@ -577,7 +578,7 @@ export default function Settings() {
                                     {/* Location */}
                                     <div>
                                         <label htmlFor="location" className="label">
-                                            Location
+                                            {t("Location")}
                                         </label>
                                         <div className="relative">
                                             <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-surface-400" />
@@ -587,7 +588,7 @@ export default function Settings() {
                                                 type="text"
                                                 value={formData.location}
                                                 onChange={handleChange}
-                                                placeholder="City, Country"
+                                                placeholder={t("City, Country")}
                                                 maxLength={100}
                                                 className="input pl-10"
                                             />
@@ -597,7 +598,7 @@ export default function Settings() {
                                     {/* Website */}
                                     <div>
                                         <label htmlFor="website" className="label">
-                                            Website
+                                            {t("Website")}
                                         </label>
                                         <div className="relative">
                                             <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-surface-400" />
@@ -624,10 +625,10 @@ export default function Settings() {
                                         {isLoading ? (
                                             <>
                                                 <Loader2 className="w-4 h-4 animate-spin" />
-                                                <span>Saving...</span>
+                                                <span>{t("Saving...")}</span>
                                             </>
                                         ) : (
-                                            <span>Save Changes</span>
+                                            <span>{t("Save Changes")}</span>
                                         )}
                                     </button>
                                 </div>
@@ -641,10 +642,10 @@ export default function Settings() {
                             {/* Email Section */}
                             <div className="card shadow-none p-6 sm:p-8">
                                 <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100 mb-6">
-                                    Email Address
+                                    {t("Email Address")}
                                 </h2>
                                 <div>
-                                    <label className="label">Email</label>
+                                    <label className="label">{t("Email")}</label>
                                     <input
                                         type="email"
                                         value={user.email || ''}
@@ -652,7 +653,7 @@ export default function Settings() {
                                         className="input bg-surface-50 dark:bg-surface-800 text-surface-500 dark:text-surface-400 cursor-not-allowed"
                                     />
                                     <p className="text-sm text-surface-500 dark:text-surface-400 mt-2">
-                                        Contact support to change your email address.
+                                        {t("Contact support to change your email address.")}
                                     </p>
                                 </div>
                             </div>
@@ -660,23 +661,23 @@ export default function Settings() {
                             {/* Security Section */}
                             <div className="card shadow-none p-6 sm:p-8">
                                 <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100 mb-6">
-                                    Security
+                                    {t("Security")}
                                 </h2>
                                 <div className="space-y-4">
                                     <div className="flex items-center justify-between p-4 bg-surface-50 dark:bg-surface-800 rounded-lg">
                                         <div>
                                             <h3 className="font-medium text-surface-900 dark:text-surface-100">
-                                                Password
+                                                {t("Password")}
                                             </h3>
                                             <p className="text-sm text-surface-500 dark:text-surface-400">
-                                                Keep your account secure with a strong password
+                                                {t("Keep your account secure with a strong password")}
                                             </p>
                                         </div>
                                         <button
                                             onClick={() => setIsChangePasswordModalOpen(true)}
                                             className="btn-secondary px-4 py-2 text-sm"
                                         >
-                                            Change Password
+                                            {t("Change Password")}
                                         </button>
                                     </div>
                                     <div className="flex items-center justify-between p-4 bg-surface-50 dark:bg-surface-800 rounded-lg">
@@ -692,12 +693,12 @@ export default function Settings() {
                                             )}
                                             <div>
                                                 <h3 className="font-medium text-surface-900 dark:text-surface-100">
-                                                    Two-Factor Authentication
+                                                    {t("Two-Factor Authentication")}
                                                 </h3>
                                                 <p className="text-sm text-surface-500 dark:text-surface-400">
                                                     {is2FAEnabled
-                                                        ? 'Your account is protected with 2FA'
-                                                        : 'Add an extra layer of security to your account'
+                                                        ? t("Your account is protected with 2FA")
+                                                        : t("Add an extra layer of security to your account")
                                                     }
                                                 </p>
                                             </div>
@@ -709,14 +710,14 @@ export default function Settings() {
                                                 onClick={() => setIs2FADisableModalOpen(true)}
                                                 className="px-4 py-2 text-sm font-medium text-red-600 dark:text-red-400 border border-red-300 dark:border-red-800 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                                             >
-                                                Disable 2FA
+                                                {t("Disable 2FA")}
                                             </button>
                                         ) : (
                                             <button
                                                 onClick={() => setIs2FASetupModalOpen(true)}
                                                 className="px-4 py-2 text-sm font-medium text-green-600 dark:text-green-400 border border-green-300 dark:border-green-800 rounded-lg hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors"
                                             >
-                                                Enable 2FA
+                                                {t("Enable 2FA")}
                                             </button>
                                         )}
                                     </div>
@@ -726,17 +727,17 @@ export default function Settings() {
                             {/* Danger Zone */}
                             <div className="card shadow-none p-6 sm:p-8 border-red-200 dark:border-red-900">
                                 <h2 className="text-lg font-semibold text-red-600 dark:text-red-400 mb-4">
-                                    Danger Zone
+                                    {t("Danger Zone")}
                                 </h2>
                                 <p className="text-sm text-surface-500 dark:text-surface-400 mb-4">
-                                    Once you delete your account, there is no going back. Please be certain.
+                                    {t("Once you delete your account, there is no going back. Please be certain.")}
                                 </p>
                                 <button
                                     onClick={handleDeleteAccount}
                                     disabled={isDeletingAccount}
                                     className="px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition-colors disabled:opacity-50"
                                 >
-                                    {isDeletingAccount ? 'Deleting…' : 'Delete Account'}
+                                    {isDeletingAccount ? 'Deleting…' : t("Delete Account")}
                                 </button>
                             </div>
                         </div>
@@ -746,7 +747,7 @@ export default function Settings() {
                     {activeTab === 'subscription' && (
                         <div className="card shadow-none p-6 sm:p-8">
                             <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100 mb-6">
-                                Subscription Status
+                                {t("Subscription Status")}
                             </h2>
 
                             <div className="mb-6">
@@ -755,7 +756,7 @@ export default function Settings() {
 
                             <div className="bg-surface-50 dark:bg-surface-800 rounded-xl p-6 space-y-4">
                                 <h3 className="font-medium text-surface-900 dark:text-surface-100">
-                                    Membership Benefits
+                                    {t("Membership Benefits")}
                                 </h3>
                                 <ul className="space-y-3">
                                     {[
@@ -784,10 +785,10 @@ export default function Settings() {
                                 }}
                                 className="mt-6 inline-flex items-center gap-2 px-4 py-2 text-sm bg-primary-500 hover:bg-primary-600 text-white rounded-lg transition-colors"
                             >
-                                Manage Subscription
+                                {t("Manage Subscription")}
                             </button>
                             <p className="text-sm text-surface-500 dark:text-surface-400 mt-3">
-                                Manage your subscription via Stripe. Changes may take a few minutes to reflect here.
+                                {t("Manage your subscription via Stripe. Changes may take a few minutes to reflect here.")}
                             </p>
                         </div>
                     )}
@@ -798,10 +799,10 @@ export default function Settings() {
                             {/* Email Notifications */}
                             <div className="card shadow-none p-6 sm:p-8">
                                 <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100 mb-2">
-                                    Email Notifications
+                                    {t("Email Notifications")}
                                 </h2>
                                 <p className="text-sm text-surface-500 dark:text-surface-400 mb-6">
-                                    Choose which notifications you want to receive via email.
+                                    {t("Choose which notifications you want to receive via email.")}
                                 </p>
 
                                 {isPrefsLoading ? (
@@ -822,17 +823,17 @@ export default function Settings() {
                                         {prefsSaved && (
                                             <div className="mb-4 p-3 bg-green-50 dark:bg-green-900/30 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-lg text-sm flex items-center gap-2">
                                                 <Check className="w-4 h-4" />
-                                                <span>Notification preferences saved successfully!</span>
+                                                <span>{t("Notification preferences saved successfully!")}</span>
                                             </div>
                                         )}
 
                                         <div className="space-y-1">
                                             {[
-                                                { id: 'email_comments' as const, label: 'Comments on your posts', description: 'Get an email when someone comments on your posts' },
-                                                { id: 'email_replies' as const, label: 'Replies to your comments', description: 'Get an email when someone replies to your comments' },
-                                                { id: 'email_mentions' as const, label: 'Mentions', description: 'Get an email when someone @mentions you in a comment' },
-                                                { id: 'email_messages' as const, label: 'Direct messages', description: 'Get an email when you receive a new direct message' },
-                                                { id: 'email_announcements' as const, label: 'Community announcements', description: 'Receive important updates about the community' },
+                                                { id: 'email_comments' as const, label: t("Comments on your posts"), description: t("Get an email when someone comments on your posts") },
+                                                { id: 'email_replies' as const, label: t("Replies to your comments"), description: t("Get an email when someone replies to your comments") },
+                                                { id: 'email_mentions' as const, label: t("Mentions"), description: t("Get an email when someone @mentions you in a comment") },
+                                                { id: 'email_messages' as const, label: t("Direct messages"), description: t("Get an email when you receive a new direct message") },
+                                                { id: 'email_announcements' as const, label: t("Community announcements"), description: t("Receive important updates about the community") },
                                             ].map((item) => (
                                                 <div key={item.id} className="flex items-center justify-between py-4 border-b border-surface-100 dark:border-surface-800 last:border-0">
                                                     <div>
@@ -862,10 +863,10 @@ export default function Settings() {
                             {/* In-App Notifications */}
                             <div className="card shadow-none p-6 sm:p-8">
                                 <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100 mb-2">
-                                    In-App Notifications
+                                    {t("In-App Notifications")}
                                 </h2>
                                 <p className="text-sm text-surface-500 dark:text-surface-400 mb-6">
-                                    Choose which notifications appear in your notification center.
+                                    {t("Choose which notifications appear in your notification center.")}
                                 </p>
 
                                 {isPrefsLoading ? (
@@ -875,11 +876,11 @@ export default function Settings() {
                                 ) : (
                                     <div className="space-y-1">
                                         {[
-                                            { id: 'notify_comments' as const, label: 'Comments', description: 'When someone comments on your posts' },
-                                            { id: 'notify_replies' as const, label: 'Replies', description: 'When someone replies to your comments' },
-                                            { id: 'notify_mentions' as const, label: 'Mentions', description: 'When someone @mentions you' },
-                                            { id: 'notify_messages' as const, label: 'Messages', description: 'When you receive a direct message' },
-                                            { id: 'notify_reactions' as const, label: 'Reactions', description: 'When someone reacts to your content' },
+                                            { id: 'notify_comments' as const, label: t("Comments"), description: t("When someone comments on your posts") },
+                                            { id: 'notify_replies' as const, label: t("Replies"), description: t("When someone replies to your comments") },
+                                            { id: 'notify_mentions' as const, label: t("Mentions"), description: t("When someone @mentions you") },
+                                            { id: 'notify_messages' as const, label: t("Messages"), description: t("When you receive a direct message") },
+                                            { id: 'notify_reactions' as const, label: t("Reactions"), description: t("When someone reacts to your content") },
                                         ].map((item) => (
                                             <div key={item.id} className="flex items-center justify-between py-4 border-b border-surface-100 dark:border-surface-800 last:border-0">
                                                 <div>
@@ -916,10 +917,10 @@ export default function Settings() {
                                         {isPrefsSaving ? (
                                             <>
                                                 <Loader2 className="w-4 h-4 animate-spin" />
-                                                <span>Saving...</span>
+                                                <span>{t("Saving...")}</span>
                                             </>
                                         ) : (
-                                            <span>Save Preferences</span>
+                                            <span>{t("Save Preferences")}</span>
                                         )}
                                     </button>
                                 </div>

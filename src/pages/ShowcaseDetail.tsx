@@ -1,3 +1,4 @@
+import { t, locale, formatDecimal } from '@/lib/locale';
 import { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
@@ -46,7 +47,7 @@ export default function ShowcaseDetail() {
         try {
             const data = await getShowcaseById(id, user?.id);
             if (!data) {
-                setError('Showcase not found');
+                setError(t("Showcase not found"));
                 return;
             }
             setShowcase(data);
@@ -56,7 +57,7 @@ export default function ShowcaseDetail() {
             setReviews(reviewData);
         } catch (err) {
             console.error('Error fetching showcase:', err);
-            setError('Failed to load showcase');
+            setError(t("Failed to load showcase"));
         } finally {
             setIsLoading(false);
         }
@@ -168,13 +169,13 @@ export default function ShowcaseDetail() {
         return (
             <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
                 <h2 className="text-xl font-semibold text-surface-900 dark:text-surface-100 mb-2">
-                    {error || 'Showcase not found'}
+                    {error || t("Showcase not found")}
                 </h2>
                 <Link
                     to="/showcase"
                     className="text-primary-600 hover:text-primary-700 dark:text-primary-400"
                 >
-                    Back to Showcase
+                    {t("Back to Showcase")}
                 </Link>
             </div>
         );
@@ -189,7 +190,7 @@ export default function ShowcaseDetail() {
                 className="inline-flex items-center gap-2 text-surface-500 dark:text-surface-400 hover:text-surface-700 dark:hover:text-surface-200 text-sm mb-6"
             >
                 <ArrowLeft className="w-4 h-4" />
-                Back to Showcase
+                {t("Back to Showcase")}
             </Link>
 
             {/* Main Layout - Content + Sidebar */}
@@ -224,7 +225,7 @@ export default function ShowcaseDetail() {
                                 </h1>
                                 {showcase.is_featured && (
                                     <span className="px-2 py-0.5 bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 text-xs font-medium rounded-full">
-                                        Featured
+                                        {t("Featured")}
                                     </span>
                                 )}
                                 {showcase.status === 'pending' && (
@@ -268,7 +269,7 @@ export default function ShowcaseDetail() {
                                         : 'border-transparent text-surface-500 hover:text-surface-700 dark:hover:text-surface-300'
                                 }`}
                             >
-                                Overview
+                                {t("Overview")}
                             </button>
                             <button
                                 onClick={() => setActiveTab('reviews')}
@@ -278,7 +279,7 @@ export default function ShowcaseDetail() {
                                         : 'border-transparent text-surface-500 hover:text-surface-700 dark:hover:text-surface-300'
                                 }`}
                             >
-                                Reviews
+                                {t("Reviews")}
                                 {(showcase.review_count ?? 0) > 0 && (
                                     <span className="px-1.5 py-0.5 bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-400 text-xs rounded">
                                         {showcase.review_count}
@@ -366,7 +367,7 @@ export default function ShowcaseDetail() {
                             {showcase.tech_stack && showcase.tech_stack.length > 0 && (
                                 <div>
                                     <h3 className="text-sm font-medium text-surface-500 dark:text-surface-400 uppercase tracking-wider mb-3">
-                                        Built With
+                                        {t("Built With")}
                                     </h3>
                                     <div className="flex flex-wrap gap-2">
                                         {showcase.tech_stack.map((tech) => (
@@ -384,7 +385,7 @@ export default function ShowcaseDetail() {
                             {/* Maker section */}
                             <div className="border-t border-surface-200 dark:border-surface-700 pt-6">
                                 <h3 className="text-sm font-medium text-surface-500 dark:text-surface-400 uppercase tracking-wider mb-4">
-                                    Made by
+                                    {t("Made by")}
                                 </h3>
                                 <Link
                                     to={`/profile/${showcase.author.username}`}
@@ -446,20 +447,20 @@ export default function ShowcaseDetail() {
                             className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition-colors"
                         >
                             <ExternalLink className="w-4 h-4" />
-                            Visit Website
+                            {t("Visit Website")}
                         </a>
                         <button
                             onClick={handleShare}
                             className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-surface-200 dark:border-surface-700 text-surface-700 dark:text-surface-300 rounded-lg font-medium hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors"
                         >
                             <Share2 className="w-4 h-4" />
-                            Share
+                            {t("Share")}
                         </button>
 
                         {/* Project Info Card */}
                         <div className="bg-surface-50 dark:bg-surface-800/50 rounded-xl p-4 space-y-4">
                             <h3 className="text-sm font-semibold text-surface-900 dark:text-surface-100">
-                                Project Info
+                                {t("Project Info")}
                             </h3>
                             <div className="space-y-3">
                                 <div className="flex items-center gap-3 text-sm">
@@ -477,7 +478,7 @@ export default function ShowcaseDetail() {
                                     <div className="flex items-center gap-3 text-sm">
                                         <Calendar className="w-4 h-4 text-surface-400 flex-shrink-0" />
                                         <span className="text-surface-600 dark:text-surface-400">
-                                            Launched {new Date(showcase.launch_date).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
+                                            {t("Launched")} {new Date(showcase.launch_date).toLocaleDateString(locale, { month: 'short', year: 'numeric' })}
                                         </span>
                                     </div>
                                 )}
@@ -485,14 +486,14 @@ export default function ShowcaseDetail() {
                                     <div className="flex items-center gap-3 text-sm">
                                         <Star className="w-4 h-4 text-amber-500 fill-current flex-shrink-0" />
                                         <span className="text-surface-600 dark:text-surface-400">
-                                            {(showcase.average_rating ?? 0).toFixed(1)} ({showcase.review_count ?? 0} reviews)
+                                            {formatDecimal(showcase.average_rating ?? 0, 1)} ({showcase.review_count ?? 0} {t("reviews)")}
                                         </span>
                                     </div>
                                 )}
                                 <div className="flex items-center gap-3 text-sm">
                                     <MessageSquare className="w-4 h-4 text-surface-400 flex-shrink-0" />
                                     <span className="text-surface-600 dark:text-surface-400">
-                                        {showcase.review_count} review{showcase.review_count !== 1 ? 's' : ''}
+                                        {showcase.review_count} {t("review")}{showcase.review_count !== 1 ? 's' : ''}
                                     </span>
                                 </div>
                             </div>
@@ -502,7 +503,7 @@ export default function ShowcaseDetail() {
                         {showcase.tags && showcase.tags.length > 0 && (
                             <div className="bg-surface-50 dark:bg-surface-800/50 rounded-xl p-4">
                                 <h3 className="text-sm font-semibold text-surface-900 dark:text-surface-100 mb-3">
-                                    Tags
+                                    {t("Tags")}
                                 </h3>
                                 <div className="flex flex-wrap gap-2">
                                     {showcase.tags.map((tag) => (
@@ -559,7 +560,7 @@ export default function ShowcaseDetail() {
 
                     <img
                         src={allImages[currentImageIndex]}
-                        alt={`Image ${currentImageIndex + 1}`}
+                        alt={`Imagen ${currentImageIndex + 1}`}
                         className="max-w-[90vw] max-h-[85vh] object-contain rounded-lg"
                         onClick={(e) => e.stopPropagation()}
                     />

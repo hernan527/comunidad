@@ -1,3 +1,4 @@
+import { t, localizedError } from '@/lib/locale';
 import { useState, useEffect, FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, CheckCircle, Loader2, XCircle, AlertCircle, Mail } from 'lucide-react';
@@ -26,11 +27,11 @@ function calculatePasswordStrength(password: string): PasswordStrength {
     score = Math.min(score, 4);
 
     const strengths: PasswordStrength[] = [
-        { score: 0, label: 'Too weak', color: 'text-red-500', bgColor: 'bg-red-500' },
-        { score: 1, label: 'Weak', color: 'text-orange-500', bgColor: 'bg-orange-500' },
-        { score: 2, label: 'Fair', color: 'text-yellow-500', bgColor: 'bg-yellow-500' },
-        { score: 3, label: 'Good', color: 'text-lime-500', bgColor: 'bg-lime-500' },
-        { score: 4, label: 'Strong', color: 'text-green-500', bgColor: 'bg-green-500' },
+        { score: 0, label: t("Too weak"), color: 'text-red-500', bgColor: 'bg-red-500' },
+        { score: 1, label: t("Weak"), color: 'text-orange-500', bgColor: 'bg-orange-500' },
+        { score: 2, label: t("Fair"), color: 'text-yellow-500', bgColor: 'bg-yellow-500' },
+        { score: 3, label: t("Good"), color: 'text-lime-500', bgColor: 'bg-lime-500' },
+        { score: 4, label: t("Strong"), color: 'text-green-500', bgColor: 'bg-green-500' },
     ];
 
     return strengths[score];
@@ -73,13 +74,13 @@ export default function Signup() {
 
         if (username.length < 3) {
             setUsernameStatus('invalid');
-            setUsernameError('Username must be at least 3 characters');
+            setUsernameError(t("Username must be at least 3 characters"));
             return;
         }
 
         if (!isValidUsername(username)) {
             setUsernameStatus('invalid');
-            setUsernameError('Only letters, numbers, underscores, and hyphens allowed');
+            setUsernameError(t("Only letters, numbers, underscores, and hyphens allowed"));
             return;
         }
 
@@ -90,7 +91,7 @@ export default function Signup() {
             try {
                 const available = await isUsernameAvailable(username);
                 setUsernameStatus(available ? 'available' : 'taken');
-                setUsernameError(available ? null : 'Username is already taken');
+                setUsernameError(available ? null : t("Username is already taken"));
             } catch {
                 setUsernameStatus('idle');
                 setUsernameError(null);
@@ -117,16 +118,16 @@ export default function Signup() {
 
     const validateForm = (): string | null => {
         if (!formData.email || !formData.password || !formData.username || !formData.displayName) {
-            return 'All fields are required';
+            return t("All fields are required");
         }
         if (formData.password.length < 6) {
-            return 'Password must be at least 6 characters';
+            return t("Password must be at least 6 characters");
         }
         if (formData.password !== formData.confirmPassword) {
-            return 'Passwords do not match';
+            return t("Passwords do not match");
         }
         if (usernameStatus === 'taken') {
-            return 'Username is already taken';
+            return t("Username is already taken");
         }
         if (usernameStatus === 'invalid') {
             return usernameError || 'Invalid username';
@@ -161,7 +162,7 @@ export default function Signup() {
                 navigate('/');
             }
         } catch (err) {
-            const message = err instanceof Error ? err.message : 'Failed to create account';
+            const message = localizedError(err, "Failed to create account");
             setError(message);
         } finally {
             setIsLoading(false);
@@ -176,7 +177,7 @@ export default function Signup() {
             return (
                 <div className="flex items-center gap-1 mt-1 text-surface-500 text-xs">
                     <Loader2 className="w-3 h-3 animate-spin" />
-                    <span>Checking...</span>
+                    <span>{t("Checking...")}</span>
                 </div>
             );
         }
@@ -185,7 +186,7 @@ export default function Signup() {
             return (
                 <div className="flex items-center gap-1 mt-1 text-green-600 dark:text-green-400 text-xs">
                     <CheckCircle className="w-3 h-3" />
-                    <span>Available</span>
+                    <span>{t("Available")}</span>
                 </div>
             );
         }
@@ -245,7 +246,7 @@ export default function Signup() {
                         : 'text-surface-500 dark:text-surface-400 hover:text-surface-700 dark:hover:text-surface-300'
                 }`}
             >
-                Login
+                {t("Login")}
             </Link>
             <Link
                 to="/signup"
@@ -255,7 +256,7 @@ export default function Signup() {
                         : 'text-surface-500 dark:text-surface-400 hover:text-surface-700 dark:hover:text-surface-300'
                 }`}
             >
-                Sign Up
+                {t("Sign Up")}
             </Link>
         </div>
     );
@@ -269,38 +270,38 @@ export default function Signup() {
                         <Mail className="w-7 h-7 text-green-600 dark:text-green-400" />
                     </div>
                     <h1 className="text-xl font-bold text-surface-900 dark:text-surface-100 mb-2">
-                        Check your email
+                        {t("Check your email")}
                     </h1>
                     <p className="text-surface-600 dark:text-surface-400 text-sm mb-4">
-                        We've sent a confirmation link to:
+                        {t("We've sent a confirmation link to:")}
                     </p>
                     <p className="font-medium text-surface-900 dark:text-surface-100 mb-6 break-all">
                         {confirmationEmail}
                     </p>
                     <div className="bg-surface-50 dark:bg-surface-800 rounded-lg p-4 text-left text-sm text-surface-600 dark:text-surface-400 mb-6">
                         <p className="mb-2">
-                            <strong>Next steps:</strong>
+                            <strong>{t("Next steps:")}</strong>
                         </p>
                         <ol className="list-decimal list-inside space-y-1">
-                            <li>Open the email we just sent</li>
-                            <li>Click the confirmation link</li>
-                            <li>Start using {APP_CONFIG.name}!</li>
+                            <li>{t("Open the email we just sent")}</li>
+                            <li>{t("Click the confirmation link")}</li>
+                            <li>{t("Start using")} {APP_CONFIG.name}!</li>
                         </ol>
                     </div>
                     <p className="text-xs text-surface-500 dark:text-surface-400 mb-4">
-                        Didn't receive the email? Check your spam folder or{' '}
+                        {t("Didn't receive the email? Check your spam folder or")}{' '}
                         <button
                             onClick={() => setEmailConfirmationSent(false)}
                             className="text-primary-600 hover:text-primary-700 dark:text-primary-400 font-medium"
                         >
-                            try again
+                            {t("try again")}
                         </button>
                     </p>
                     <Link
                         to="/login"
                         className="text-sm text-primary-600 hover:text-primary-700 dark:text-primary-400 font-medium"
                     >
-                        Back to login
+                        {t("Back to login")}
                     </Link>
                 </div>
             </div>
@@ -314,9 +315,9 @@ export default function Signup() {
 
             {/* Header */}
             <div className="text-center mb-6">
-                <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">Create an account</h1>
+                <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">{t("Create an account")}</h1>
                 <p className="text-surface-500 dark:text-surface-400 mt-1 text-sm">
-                    Join the community and start vibing
+                    {t("Join the community and start vibing")}
                 </p>
             </div>
 
@@ -330,7 +331,7 @@ export default function Signup() {
                 {/* Display Name */}
                 <div>
                     <label htmlFor="displayName" className="block text-sm font-medium text-surface-900 dark:text-surface-200 mb-1.5">
-                        Full Name
+                        {t("Full Name")}
                     </label>
                     <input
                         type="text"
@@ -339,7 +340,7 @@ export default function Signup() {
                         value={formData.displayName}
                         onChange={handleChange}
                         className="input w-full"
-                        placeholder="Your full name"
+                        placeholder={t("Your full name")}
                         required
                         disabled={isLoading}
                     />
@@ -348,7 +349,7 @@ export default function Signup() {
                 {/* Username */}
                 <div>
                     <label htmlFor="username" className="block text-sm font-medium text-surface-900 dark:text-surface-200 mb-1.5">
-                        Username
+                        {t("Username")}
                     </label>
                     <input
                         type="text"
@@ -373,7 +374,7 @@ export default function Signup() {
                 {/* Email */}
                 <div>
                     <label htmlFor="email" className="block text-sm font-medium text-surface-900 dark:text-surface-200 mb-1.5">
-                        Email
+                        {t("Email")}
                     </label>
                     <input
                         type="email"
@@ -391,7 +392,7 @@ export default function Signup() {
                 {/* Password */}
                 <div>
                     <label htmlFor="password" className="block text-sm font-medium text-surface-900 dark:text-surface-200 mb-1.5">
-                        Password
+                        {t("Password")}
                     </label>
                     <div className="relative">
                         <input
@@ -401,13 +402,14 @@ export default function Signup() {
                             value={formData.password}
                             onChange={handleChange}
                             className="input w-full pr-10"
-                            placeholder="Min. 6 characters"
+                            placeholder={t("Min. 6 characters")}
                             required
                             disabled={isLoading}
                         />
                         <button
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
+                                aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
                             className="absolute right-3 top-1/2 -translate-y-1/2 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300 transition-colors"
                         >
                             {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -419,7 +421,7 @@ export default function Signup() {
                 {/* Confirm Password */}
                 <div>
                     <label htmlFor="confirmPassword" className="block text-sm font-medium text-surface-900 dark:text-surface-200 mb-1.5">
-                        Confirm Password
+                        {t("Confirm Password")}
                     </label>
                     <div className="relative">
                         <input
@@ -435,13 +437,14 @@ export default function Signup() {
                                     ? 'border-green-500 focus:ring-green-500'
                                     : ''
                             }`}
-                            placeholder="Confirm your password"
+                            placeholder={t("Confirm your password")}
                             required
                             disabled={isLoading}
                         />
                         <button
                             type="button"
                             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                aria-label={showConfirmPassword ? 'Ocultar confirmación de contraseña' : 'Mostrar confirmación de contraseña'}
                             className="absolute right-3 top-1/2 -translate-y-1/2 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300 transition-colors"
                         >
                             {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -450,7 +453,7 @@ export default function Signup() {
                     {formData.confirmPassword && formData.password !== formData.confirmPassword && (
                         <div className="flex items-center gap-1 mt-1 text-red-600 dark:text-red-400 text-xs">
                             <XCircle className="w-3 h-3" />
-                            <span>Passwords do not match</span>
+                            <span>{t("Passwords do not match")}</span>
                         </div>
                     )}
                 </div>
@@ -464,10 +467,10 @@ export default function Signup() {
                     {isLoading ? (
                         <>
                             <Loader2 className="w-4 h-4 animate-spin" />
-                            <span>Creating account...</span>
+                            <span>{t("Creating account...")}</span>
                         </>
                     ) : (
-                        <span>Create Account</span>
+                        <span>{t("Create Account")}</span>
                     )}
                 </button>
             </form>

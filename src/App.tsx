@@ -33,6 +33,9 @@ const Activations = lazy(() => import('./pages/Activations'));
 const LiveRoom = lazy(() => import('./pages/LiveRoom'));
 const Upgrade = lazy(() => import('./pages/Upgrade'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const SaludOKQuote = lazy(() => import('./pages/SaludOKQuote'));
+const SaludOKInquiry = lazy(() => import('./pages/SaludOKInquiry'));
+const SaludOK = lazy(() => import('./pages/SaludOK'));
 
 // Lazy-loaded Auth Pages
 const Login = lazy(() => import('./pages/auth/Login'));
@@ -70,6 +73,7 @@ function App() {
     return (
         <Suspense fallback={<PageLoader />}>
             <Routes>
+                <Route path="/saludok/cotizar/:link" element={<SaludOKQuote />} />
                 {/* Auth routes */}
                 <Route element={<AuthLayout />}>
                     <Route path="/login" element={<Login />} />
@@ -110,6 +114,9 @@ function App() {
                     <Route path="activations" element={<AdminActivations />} />
                     <Route path="live-room" element={<AdminLiveRoom />} />
                     <Route path="site-settings" element={<AdminSiteSettings />} />
+                    <Route element={<AdminRoute requireAdmin />}>
+                        <Route path="referrals" element={<SaludOK admin />} />
+                    </Route>
                 </Route>
 
                 {/* Protected routes - available to all authenticated users */}
@@ -123,6 +130,8 @@ function App() {
                         {APP_CONFIG.features.leaderboard && <Route path="/leaderboard" element={<Leaderboard />} />}
                         {APP_CONFIG.features.leaderboard && <Route path="/classrooms/:slug/leaderboard" element={<Leaderboard />} />}
                         <Route path="/members" element={<Members />} />
+                        <Route path="/referrals" element={<SaludOK />} />
+                        <Route path="/referrals/:id" element={<SaludOKInquiry />} />
                         <Route path="/profile" element={<Profile />} />
                         <Route path="/profile/:username" element={<Profile />} />
                         <Route path="/settings" element={<Settings />} />

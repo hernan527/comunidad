@@ -1,15 +1,16 @@
-import { Navigate, useLocation } from 'react-router-dom';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 
 interface AdminRouteProps {
-    children: React.ReactNode;
+    children?: React.ReactNode;
+    requireAdmin?: boolean;
 }
 
 /**
  * Protects admin routes - allows access to platform admins, superadmins, and moderators
  */
-export default function AdminRoute({ children }: AdminRouteProps) {
-    const { user, isLoading: authLoading, isPlatformModerator } = useAuth();
+export default function AdminRoute({ children, requireAdmin }: AdminRouteProps) {
+    const { user, isLoading: authLoading, isPlatformModerator, isPlatformAdmin } = useAuth();
     const location = useLocation();
 
     // Show loading while checking auth
@@ -31,5 +32,9 @@ export default function AdminRoute({ children }: AdminRouteProps) {
         return <Navigate to="/" replace />;
     }
 
-    return <>{children}</>;
+    if (requireAdmin && !isPlatformAdmin) {
+        return <Navigate to="/admin/content" replace />;
+    }
+
+    return <>{children ?? <Outlet />}</>;
 }

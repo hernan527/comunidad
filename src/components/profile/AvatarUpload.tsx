@@ -1,3 +1,4 @@
+import { t, localizedError } from '@/lib/locale';
 import { useState, useRef } from 'react';
 import { Camera, Loader2, X } from 'lucide-react';
 import { uploadAvatar } from '@/services/s3';
@@ -39,13 +40,13 @@ export default function AvatarUpload({
 
         // Validate file type
         if (!file.type.startsWith('image/')) {
-            setError('Please select an image file');
+            setError(t("Please select an image file"));
             return;
         }
 
         // Validate file size (5MB)
         if (file.size > 5 * 1024 * 1024) {
-            setError('Image must be less than 5MB');
+            setError(t("Image must be less than 5MB"));
             return;
         }
 
@@ -60,7 +61,7 @@ export default function AvatarUpload({
             const result = await uploadAvatar(file, userId);
             onUpload(result.url);
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Upload failed');
+            setError(localizedError(err, "Upload failed"));
             setPreviewUrl(null);
         } finally {
             setIsUploading(false);
@@ -136,7 +137,7 @@ export default function AvatarUpload({
 
             {/* Helper text */}
             <p className="text-xs text-surface-400 dark:text-surface-500">
-                Click to upload • Max 5MB
+                {t("Click to upload • Max 5MB")}
             </p>
         </div>
     );

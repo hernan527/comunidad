@@ -1,3 +1,4 @@
+import { t, localizedError } from '@/lib/locale';
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Loader2 } from 'lucide-react';
@@ -82,7 +83,7 @@ export default function AddRecordingModal({
         // Validate video URL
         const videoInfo = extractVideoInfo(videoUrl);
         if (!videoInfo) {
-            setError('Invalid video URL. Please enter a valid YouTube or Vimeo URL.');
+            setError(t("Invalid video URL. Please enter a valid YouTube or Vimeo URL."));
             return;
         }
 
@@ -116,7 +117,7 @@ export default function AddRecordingModal({
             resetForm();
         } catch (err) {
             console.error('Error saving recording:', err);
-            setError(err instanceof Error ? err.message : 'Failed to save recording');
+            setError(localizedError(err, "Failed to save recording"));
         } finally {
             setIsSubmitting(false);
         }
@@ -147,7 +148,7 @@ export default function AddRecordingModal({
                 {/* Header */}
                 <div className="flex items-center justify-between p-6 border-b border-surface-100">
                     <h2 className="text-xl font-semibold text-surface-900">
-                        {isEditing ? 'Edit Recording' : 'Add Recording'}
+                        {isEditing ? t("Edit Recording") : t("Add Recording")}
                     </h2>
                     <button
                         onClick={handleClose}
@@ -169,7 +170,7 @@ export default function AddRecordingModal({
                     {/* Video URL */}
                     <div>
                         <label htmlFor="videoUrl" className="block text-sm font-medium text-surface-700 mb-2">
-                            Video URL *
+                            {t("Video URL *")}
                         </label>
                         <input
                             type="url"
@@ -181,14 +182,14 @@ export default function AddRecordingModal({
                             required
                         />
                         <p className="mt-1 text-xs text-surface-500">
-                            Supported: YouTube and Vimeo
+                            {t("Supported: YouTube and Vimeo")}
                         </p>
                     </div>
 
                     {/* Video Preview */}
                     {videoUrl && isValidUrl && (
                         <div className="space-y-2">
-                            <label className="block text-sm font-medium text-surface-700">Preview</label>
+                            <label className="block text-sm font-medium text-surface-700">{t("Preview")}</label>
                             <VideoEmbed url={videoUrl} />
                         </div>
                     )}
@@ -196,14 +197,14 @@ export default function AddRecordingModal({
                     {/* Title */}
                     <div>
                         <label htmlFor="title" className="block text-sm font-medium text-surface-700 mb-2">
-                            Title *
+                            {t("Title *")}
                         </label>
                         <input
                             type="text"
                             id="title"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            placeholder="e.g., Introduction to React Hooks"
+                            placeholder={t("e.g., Introduction to React Hooks")}
                             className="w-full px-4 py-2.5 border border-surface-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             required
                             minLength={3}
@@ -214,13 +215,13 @@ export default function AddRecordingModal({
                     {/* Description */}
                     <div>
                         <label htmlFor="description" className="block text-sm font-medium text-surface-700 mb-2">
-                            Description (optional)
+                            {t("Description (optional)")}
                         </label>
                         <textarea
                             id="description"
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
-                            placeholder="Describe what this video covers..."
+                            placeholder={t("Describe what this video covers...")}
                             rows={4}
                             className="w-full px-4 py-2.5 border border-surface-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
                             maxLength={1000}
@@ -238,7 +239,7 @@ export default function AddRecordingModal({
                             disabled={isSubmitting}
                             className="flex-1 px-4 py-2.5 border border-surface-200 rounded-lg text-surface-700 font-medium hover:bg-surface-50 transition-colors disabled:opacity-50"
                         >
-                            Cancel
+                            {t("Cancel")}
                         </button>
                         <button
                             type="submit"
@@ -246,7 +247,7 @@ export default function AddRecordingModal({
                             className="flex-1 px-4 py-2.5 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                         >
                             {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
-                            {isSubmitting ? 'Saving...' : isEditing ? 'Save Changes' : 'Add Recording'}
+                            {isSubmitting ? t("Saving...") : isEditing ? t("Save Changes") : t("Add Recording")}
                         </button>
                     </div>
                 </form>

@@ -1,3 +1,4 @@
+import { t } from '@/lib/locale';
 import { supabase } from './supabase';
 import type { Notification } from '../types/database';
 
@@ -253,8 +254,8 @@ export async function createMentionNotifications(
       .map(u => ({
         user_id: u.id,
         type: 'mention' as const,
-        title: 'New Mention',
-        message: `${actorName} mentioned you in a comment`,
+        title: t("New Mention"),
+        message: `${actorName} te mencionó en un comentario`,
         link: `/post/${postId}`,
         is_read: false,
       }));

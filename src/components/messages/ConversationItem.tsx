@@ -1,4 +1,4 @@
-import { formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow } from '@/lib/locale';
 import type { Conversation } from '../../services/message';
 import OnlineIndicator from '../common/OnlineIndicator';
 import { ProBadge } from '../common/ProBadge';

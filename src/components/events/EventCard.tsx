@@ -1,5 +1,5 @@
+import { t, format } from '@/lib/locale';
 import { MapPin, Video, Users, Clock } from 'lucide-react';
-import { format } from 'date-fns';
 import type { EventWithDetails } from '../../types';
 import RSVPButton from './RSVPButton';
 import type { RSVPStatus } from '../../types/database';
@@ -46,7 +46,7 @@ export default function EventCard({ event, onRSVP, onClick, showGroup = true }: 
                             : 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400'
                         }
                     `}>
-                        {event.is_virtual ? 'Virtual' : 'In Person'}
+                        {event.is_virtual ? t("Virtual") : t("In Person")}
                     </div>
                 </div>
 
@@ -69,7 +69,7 @@ export default function EventCard({ event, onRSVP, onClick, showGroup = true }: 
                 <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
                     <Clock size={16} className="text-gray-400 dark:text-gray-500 flex-shrink-0" />
                     <span>
-                        {format(startDate, 'MMM d, h:mm a')} - {format(endDate, 'h:mm a')}
+                        {format(startDate, 'd MMM, HH:mm')} - {format(endDate, 'HH:mm')}
                     </span>
                 </div>
 
@@ -78,7 +78,7 @@ export default function EventCard({ event, onRSVP, onClick, showGroup = true }: 
                     event.meeting_url && (
                         <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
                             <Video size={16} className="text-gray-400 dark:text-gray-500 flex-shrink-0" />
-                            <span className="truncate">Online Meeting</span>
+                            <span className="truncate">{t("Online Meeting")}</span>
                         </div>
                     )
                 ) : (
@@ -95,8 +95,8 @@ export default function EventCard({ event, onRSVP, onClick, showGroup = true }: 
                     <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
                         <Users size={16} className="text-gray-400 dark:text-gray-500 flex-shrink-0" />
                         <span>
-                            {event.attendeeCount.going} going
-                            {event.attendeeCount.maybe > 0 && `, ${event.attendeeCount.maybe} maybe`}
+                            {event.attendeeCount.going} {t("going")}
+                            {event.attendeeCount.maybe > 0 && `, ${event.attendeeCount.maybe} respondieron «Tal vez»`}
                         </span>
                     </div>
                 )}
@@ -123,7 +123,7 @@ export default function EventCard({ event, onRSVP, onClick, showGroup = true }: 
                 {/* Past event indicator */}
                 {isPast && (
                     <div className="pt-3 border-t border-gray-100 dark:border-surface-700">
-                        <span className="text-sm text-gray-500 dark:text-gray-400 italic">This event has ended</span>
+                        <span className="text-sm text-gray-500 dark:text-gray-400 italic">{t("This event has ended")}</span>
                     </div>
                 )}
             </div>

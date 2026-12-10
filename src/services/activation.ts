@@ -1,3 +1,4 @@
+import { t } from '@/lib/locale';
 /**
  * Activation Service
  * Handles product activation requests for premium products like Elementor, Bricks Builder, themes, etc.
@@ -43,8 +44,8 @@ export interface ActivationStats {
 
 export const PRODUCT_TYPES = [
     { value: 'plugin', label: 'Plugin' },
-    { value: 'theme', label: 'Theme' },
-    { value: 'other', label: 'Other' },
+    { value: 'theme', label: t("Theme") },
+    { value: 'other', label: t("Other") },
 ] as const;
 
 export type ProductType = (typeof PRODUCT_TYPES)[number]['value'];

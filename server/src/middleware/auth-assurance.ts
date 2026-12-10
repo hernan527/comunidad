@@ -31,5 +31,6 @@ export async function enforceAccountStatus(req: Request, res: Response, next: Ne
   if (profile.two_factor_enabled && tokenAal(token) !== 'aal2') {
     return res.status(403).json({ error: 'Two-factor verification required', code: 'MFA_REQUIRED' });
   }
+  res.locals.authUser = data.user;
   return next();
 }

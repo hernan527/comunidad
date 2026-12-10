@@ -1,3 +1,4 @@
+# ============================================================
 # Roost — Repository Guide
 
 Roost is a self-hosted community platform built with React 19, Vite, TypeScript, Tailwind CSS, Express, and Supabase. It supports Supabase Cloud and the bundled self-hosted Supabase stack. Authentication and MFA use Supabase Auth; authorization is enforced by PostgreSQL RLS and hardened RPC boundaries.

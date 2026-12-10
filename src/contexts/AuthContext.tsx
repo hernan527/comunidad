@@ -61,7 +61,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const [user, setUser] = useState<User | null>(null);
     const [profile, setProfile] = useState<Profile | null>(null);
     const [session, setSession] = useState<Session | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
+    const [authLoading, setIsLoading] = useState(true);
+    const [profileLoadedFor, setProfileLoadedFor] = useState<string | null>(null);
+    const isLoading = authLoading || (!!user && profileLoadedFor !== user.id);
     const [isPremiumLoading, setIsPremiumLoading] = useState(true);
     const [hasActiveSubscription, setHasActiveSubscription] = useState(false);
 
@@ -90,6 +92,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     useEffect(() => {
         let isMounted = true;
         let authEventHandled = false;
+        let profileRequest = 0;
 
         // Set up auth state change listener FIRST
         // This handles both initial session load and subsequent changes
@@ -110,15 +113,19 @@ export function AuthProvider({ children }: AuthProviderProps) {
                     return newUser;
                 });
 
+                const request = ++profileRequest;
                 if (session?.user) {
+                    const userId = session.user.id;
                     // Fetch profile in background
-                    fetchProfile(session.user.id).then(userProfile => {
-                        if (isMounted) {
+                    fetchProfile(userId).then(userProfile => {
+                        if (isMounted && request === profileRequest) {
                             setProfile(userProfile);
+                            setProfileLoadedFor(userId);
                         }
                     });
                 } else {
                     setProfile(null);
+                    setProfileLoadedFor(null);
                 }
 
                 // Only set loading false after processing
@@ -141,9 +148,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
                     if (session?.user) {
                         const userProfile = await fetchProfile(session.user.id);
-                        if (isMounted) {
-                            setProfile(userProfile);
-                        }
+                        if (!isMounted || authEventHandled) return;
+                        setProfile(userProfile);
+                        setProfileLoadedFor(session.user.id);
                     }
                     setIsLoading(false);
                 }

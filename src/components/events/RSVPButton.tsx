@@ -1,3 +1,4 @@
+import { t } from '@/lib/locale';
 import { useState } from 'react';
 import { Check, X, HelpCircle } from 'lucide-react';
 import type { RSVPStatus } from '../../types/database';
@@ -39,21 +40,21 @@ export default function RSVPButton({
         {
             status: 'going' as RSVPStatus,
             icon: Check,
-            label: 'Going',
+            label: t("Going"),
             color: 'green',
             count: attendeeCounts?.going || 0,
         },
         {
             status: 'maybe' as RSVPStatus,
             icon: HelpCircle,
-            label: 'Maybe',
+            label: t("Maybe"),
             color: 'yellow',
             count: attendeeCounts?.maybe || 0,
         },
         {
             status: 'not_going' as RSVPStatus,
             icon: X,
-            label: 'Can\'t Go',
+            label: t("Can't Go"),
             color: 'red',
             count: attendeeCounts?.not_going || 0,
         },

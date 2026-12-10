@@ -1,3 +1,4 @@
+import { t } from '@/lib/locale';
 import { useState, useRef, KeyboardEvent } from 'react';
 import { Send, Loader2, Image as ImageIcon, X } from 'lucide-react';
 import { useDropzone } from 'react-dropzone';
@@ -110,7 +111,7 @@ export default function MessageInput({
             onClick={open}
             disabled={disabled || isSubmitting}
             className="flex-shrink-0 p-2 text-surface-500 dark:text-surface-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/30 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            title="Attach images"
+            title={t("Attach images")}
           >
             <ImageIcon className="w-5 h-5" />
           </button>
@@ -146,11 +147,11 @@ export default function MessageInput({
         {/* Helper text */}
         <div className="flex items-center justify-between mt-2">
           <span className="text-xs text-surface-400 dark:text-surface-500">
-            Press Ctrl+Enter to send
+            {t("Press Ctrl+Enter to send")}
           </span>
           {content.length > 4500 && (
             <span className={`text-xs ${content.length > 5000 ? 'text-error' : 'text-warning'}`}>
-              {5000 - content.length} characters remaining
+              {5000 - content.length} {t("characters remaining")}
             </span>
           )}
         </div>

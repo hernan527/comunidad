@@ -1,3 +1,4 @@
+import { copy, t } from '@/lib/locale';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useSidebar } from '@/contexts/SidebarContext';
@@ -6,6 +7,7 @@ import { useSiteSettings } from '@/contexts/SiteSettingsContext';
 import {
     Home,
     Users,
+    UserPlus,
     BookOpen,
     Calendar,
     Trophy,
@@ -36,18 +38,19 @@ interface NavItem {
 
 // Main navigation items (featureKey items are filtered by admin settings)
 const allNavItems: NavItem[] = [
-    { name: 'Home', href: '/', icon: Home },
-    { name: 'Explore', href: '/explore', icon: Compass },
-    { name: 'Classrooms', href: '/classrooms', icon: BookOpen },
-    { name: 'Showcase', href: '/showcase', icon: Rocket, featureKey: 'showcase' },
-    { name: 'Calendar', href: '/calendar', icon: Calendar, premiumOnly: true },
-    { name: 'Members', href: '/members', icon: Users },
-    { name: 'Leaderboard', href: '/leaderboard', icon: Trophy },
-    { name: 'Messages', href: '/messages', icon: MessageSquare, premiumOnly: true },
-    { name: 'Live Room', href: '/live', icon: Radio, premiumOnly: true, featureKey: 'live_room' },
-    { name: 'Activations', href: '/activations', icon: Key, premiumOnly: true, featureKey: 'activations' },
-    { name: 'Roadmap & Issues', href: '/roadmap', icon: Lightbulb, featureKey: 'roadmap' },
-    { name: 'Guide', href: '/guide', icon: HelpCircle },
+    { name: t("Home"), href: '/', icon: Home },
+    { name: t("Explore"), href: '/explore', icon: Compass },
+    { name: t("Classrooms"), href: '/classrooms', icon: BookOpen },
+    { name: t("Showcase"), href: '/showcase', icon: Rocket, featureKey: 'showcase' },
+    { name: t("Calendar"), href: '/calendar', icon: Calendar, premiumOnly: true },
+    { name: t("Members"), href: '/members', icon: Users },
+    { name: copy.memberReferrals, href: '/referrals', icon: UserPlus },
+    { name: t("Leaderboard"), href: '/leaderboard', icon: Trophy },
+    { name: t("Messages"), href: '/messages', icon: MessageSquare, premiumOnly: true },
+    { name: t("Live Room"), href: '/live', icon: Radio, premiumOnly: true, featureKey: 'live_room' },
+    { name: t("Activations"), href: '/activations', icon: Key, premiumOnly: true, featureKey: 'activations' },
+    { name: t("Roadmap & Issues"), href: '/roadmap', icon: Lightbulb, featureKey: 'roadmap' },
+    { name: t("Guide"), href: '/guide', icon: HelpCircle },
 ];
 
 export default function SideNav() {
@@ -108,7 +111,7 @@ export default function SideNav() {
                     <button
                         onClick={toggleSidebar}
                         className="p-1.5 rounded-lg text-surface-400 hover:bg-surface-100 dark:hover:bg-surface-800 hover:text-surface-600 dark:hover:text-surface-300 transition-colors"
-                        title="Collapse sidebar"
+                        title={t("Collapse sidebar")}
                     >
                         <ChevronLeft className="w-5 h-5" />
                     </button>
@@ -121,7 +124,7 @@ export default function SideNav() {
                     <button
                         onClick={toggleSidebar}
                         className="w-full p-2 rounded-lg text-surface-400 hover:bg-surface-100 dark:hover:bg-surface-800 hover:text-surface-600 dark:hover:text-surface-300 transition-colors flex items-center justify-center"
-                        title="Expand sidebar"
+                        title={t("Expand sidebar")}
                     >
                         <ChevronRight className="w-5 h-5" />
                     </button>
@@ -165,6 +168,8 @@ export default function SideNav() {
                                 key={item.name}
                                 to={item.href}
                                 title={isCollapsed ? item.name : undefined}
+                                aria-label={item.name}
+                                aria-current={isActive ? 'page' : undefined}
                                 className={`
                                     flex items-center rounded-lg text-sm font-medium transition-all
                                     ${isCollapsed ? 'justify-center p-2.5' : 'gap-3 px-3 py-2.5'}
@@ -186,12 +191,12 @@ export default function SideNav() {
                     <div className={`mt-6 pt-6 border-t border-surface-100 dark:border-surface-800 ${isCollapsed ? '' : ''}`}>
                         {!isCollapsed && (
                             <p className="px-3 mb-2 text-xs font-semibold text-surface-400 uppercase tracking-wider">
-                                Admin
+                                {t("Admin")}
                             </p>
                         )}
                         <Link
                             to="/admin"
-                            title={isCollapsed ? 'Admin Panel' : undefined}
+                            title={isCollapsed ? t("Admin Panel") : undefined}
                             className={`
                                 flex items-center rounded-lg text-sm font-medium transition-all
                                 ${isCollapsed ? 'justify-center p-2.5' : 'gap-3 px-3 py-2.5'}
@@ -202,7 +207,7 @@ export default function SideNav() {
                             `}
                         >
                             <Shield className="w-5 h-5 flex-shrink-0" />
-                            {!isCollapsed && <span>Admin Panel</span>}
+                            {!isCollapsed && <span>{t("Admin Panel")}</span>}
                         </Link>
                     </div>
                 )}
@@ -215,7 +220,7 @@ export default function SideNav() {
                     <div className="flex flex-col items-center gap-2">
                         <Link
                             to="/profile"
-                            title={profile?.display_name || 'Profile'}
+                            title={profile?.display_name || t("Profile")}
                             className="w-10 h-10 rounded-full bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center overflow-hidden hover:ring-2 hover:ring-primary-200 dark:hover:ring-primary-700 transition-all"
                         >
                             {profile?.avatar_url ? (
@@ -232,14 +237,14 @@ export default function SideNav() {
                         </Link>
                         <Link
                             to="/settings"
-                            title="Settings"
+                            title={t("Settings")}
                             className="p-2 rounded-lg text-surface-600 dark:text-surface-400 hover:bg-surface-100 dark:hover:bg-surface-800 transition-colors"
                         >
                             <Settings className="w-4 h-4" />
                         </Link>
                         <button
                             onClick={handleSignOut}
-                            title="Sign out"
+                            title={t("Sign out")}
                             className="p-2 rounded-lg text-error hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                         >
                             <LogOut className="w-4 h-4" />
@@ -265,7 +270,7 @@ export default function SideNav() {
                                 </div>
                                 <div className="flex-1 min-w-0">
                                     <p className="text-sm font-medium text-surface-900 dark:text-surface-50 truncate">
-                                        {profile?.display_name || 'User'}
+                                        {profile?.display_name || t("User")}
                                     </p>
                                     <p className="text-xs text-surface-500 dark:text-surface-400 truncate">
                                         @{profile?.username || 'username'}

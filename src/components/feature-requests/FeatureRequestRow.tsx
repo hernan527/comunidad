@@ -1,5 +1,5 @@
+import { formatDistanceToNow } from '@/lib/locale';
 import { ChevronUp, MessageSquare, Star } from 'lucide-react';
-import { formatDistanceToNow } from 'date-fns';
 import type { FeatureRequestCardData } from '@/types/feature-request';
 import {
     FEATURE_REQUEST_STATUS_INFO,

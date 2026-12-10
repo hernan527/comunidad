@@ -1,3 +1,4 @@
+import { t, localizedError } from '@/lib/locale';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '@/services/supabase';
@@ -48,14 +49,14 @@ export default function Login() {
 
             if (assurance.nextLevel === 'aal2' && assurance.currentLevel !== 'aal2') {
                 const verifiedFactor = factors.totp.find((factor) => factor.status === 'verified');
-                if (!verifiedFactor) throw new Error('Your two-factor configuration is incomplete. Contact support.');
+                if (!verifiedFactor) throw new Error(t("Your two-factor configuration is incomplete. Contact support."));
                 setMfaFactorId(verifiedFactor.id);
                 setStep('2fa');
             } else {
                 navigate('/');
             }
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Failed to sign in');
+            setError(localizedError(err, "Failed to sign in"));
         } finally {
             setIsLoading(false);
         }
@@ -67,7 +68,7 @@ export default function Login() {
         setIsLoading(true);
 
         try {
-            if (!mfaFactorId) throw new Error('No verified authenticator was found. Sign in again.');
+            if (!mfaFactorId) throw new Error(t("No verified authenticator was found. Sign in again."));
             const { error: verifyError } = await supabase.auth.mfa.challengeAndVerify({
                 factorId: mfaFactorId,
                 code: twoFactorCode,
@@ -75,7 +76,7 @@ export default function Login() {
             if (verifyError) throw verifyError;
             navigate('/');
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Failed to verify code');
+            setError(localizedError(err, "Failed to verify code"));
         } finally {
             setIsLoading(false);
         }
@@ -109,7 +110,7 @@ export default function Login() {
         } catch (err) {
             console.error('Error resending confirmation email:', err);
             setResendStatus('error');
-            setError(err instanceof Error ? err.message : 'Failed to resend confirmation email');
+            setError(localizedError(err, "Failed to resend confirmation email"));
         }
     };
 
@@ -124,7 +125,7 @@ export default function Login() {
                         : 'text-surface-500 dark:text-surface-400 hover:text-surface-700 dark:hover:text-surface-300'
                 }`}
             >
-                Login
+                {t("Login")}
             </Link>
             {APP_CONFIG.features.signup && (
                 <Link
@@ -135,7 +136,7 @@ export default function Login() {
                             : 'text-surface-500 dark:text-surface-400 hover:text-surface-700 dark:hover:text-surface-300'
                     }`}
                 >
-                    Sign Up
+                    {t("Sign Up")}
                 </Link>
             )}
         </div>
@@ -151,10 +152,10 @@ export default function Login() {
                         <Mail className="w-8 h-8 text-amber-600 dark:text-amber-400" />
                     </div>
                     <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">
-                        Email Not Confirmed
+                        {t("Email Not Confirmed")}
                     </h1>
                     <p className="text-surface-500 dark:text-surface-400 mt-2 text-sm">
-                        Please confirm your email address to continue
+                        {t("Please confirm your email address to continue")}
                     </p>
                 </div>
 
@@ -168,12 +169,12 @@ export default function Login() {
                 {/* Instructions */}
                 <div className="bg-surface-50 dark:bg-surface-800/50 rounded-lg p-4 mb-6">
                     <p className="text-sm text-surface-600 dark:text-surface-400 mb-3">
-                        We've sent a confirmation link to your email. Please:
+                        {t("We've sent a confirmation link to your email. Please:")}
                     </p>
                     <ol className="text-sm text-surface-600 dark:text-surface-400 space-y-2 list-decimal list-inside">
-                        <li>Check your inbox (and spam folder)</li>
-                        <li>Click the confirmation link</li>
-                        <li>Return here and try logging in again</li>
+                        <li>{t("Check your inbox (and spam folder)")}</li>
+                        <li>{t("Click the confirmation link")}</li>
+                        <li>{t("Return here and try logging in again")}</li>
                     </ol>
                 </div>
 
@@ -181,7 +182,7 @@ export default function Login() {
                 {resendStatus === 'sent' && (
                     <div className="flex items-center justify-center gap-2 text-green-600 dark:text-green-400 mb-4">
                         <CheckCircle className="w-5 h-5" />
-                        <span className="text-sm">Confirmation email sent!</span>
+                        <span className="text-sm">{t("Confirmation email sent!")}</span>
                     </div>
                 )}
 
@@ -201,17 +202,17 @@ export default function Login() {
                         {resendStatus === 'sending' ? (
                             <>
                                 <Loader2 className="w-4 h-4 animate-spin" />
-                                Sending...
+                                {t("Sending...")}
                             </>
                         ) : resendStatus === 'sent' ? (
                             <>
                                 <CheckCircle className="w-4 h-4" />
-                                Email Sent
+                                {t("Email Sent")}
                             </>
                         ) : (
                             <>
                                 <RefreshCw className="w-4 h-4" />
-                                Resend Confirmation Email
+                                {t("Resend Confirmation Email")}
                             </>
                         )}
                     </button>
@@ -220,13 +221,13 @@ export default function Login() {
                         onClick={handleBackToCredentials}
                         className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-surface-100 hover:bg-surface-200 dark:bg-surface-800 dark:hover:bg-surface-700 text-surface-700 dark:text-surface-300 rounded-lg font-medium transition-colors text-sm"
                     >
-                        Back to Login
+                        {t("Back to Login")}
                     </button>
                 </div>
 
                 {/* Help text */}
                 <p className="text-xs text-surface-500 mt-6 text-center">
-                    Didn't receive the email? Check your spam folder or try resending.
+                    {t("Didn't receive the email? Check your spam folder or try resending.")}
                 </p>
             </div>
         );
@@ -241,8 +242,8 @@ export default function Login() {
 
                 {/* Header */}
                 <div className="text-center mb-8">
-                    <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">Welcome back</h1>
-                    <p className="text-surface-500 dark:text-surface-400 mt-1 text-sm">Sign in to your account to continue</p>
+                    <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">{t("Welcome back")}</h1>
+                    <p className="text-surface-500 dark:text-surface-400 mt-1 text-sm">{t("Sign in to your account to continue")}</p>
                 </div>
 
                 {/* Error message */}
@@ -257,7 +258,7 @@ export default function Login() {
                     {/* Email field */}
                     <div>
                         <label htmlFor="email" className="block text-sm font-medium text-surface-900 dark:text-surface-200 mb-1.5">
-                            Email
+                            {t("Email")}
                         </label>
                         <input
                             id="email"
@@ -274,7 +275,7 @@ export default function Login() {
                     {/* Password field */}
                     <div>
                         <label htmlFor="password" className="block text-sm font-medium text-surface-900 dark:text-surface-200 mb-1.5">
-                            Password
+                            {t("Password")}
                         </label>
                         <div className="relative">
                             <input
@@ -282,7 +283,7 @@ export default function Login() {
                                 type={showPassword ? 'text' : 'password'}
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                placeholder="Enter your password"
+                                placeholder={t("Enter your password")}
                                 required
                                 className="input w-full pr-10"
                                 disabled={isLoading}
@@ -290,6 +291,7 @@ export default function Login() {
                             <button
                                 type="button"
                                 onClick={() => setShowPassword(!showPassword)}
+                                aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
                                 className="absolute right-3 top-1/2 -translate-y-1/2 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300 transition-colors"
                             >
                                 {showPassword ? (
@@ -307,7 +309,7 @@ export default function Login() {
                             to="/forgot-password"
                             className="text-sm text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 font-medium"
                         >
-                            Forgot password?
+                            {t("Forgot password?")}
                         </Link>
                     </div>
 
@@ -320,10 +322,10 @@ export default function Login() {
                         {isLoading ? (
                             <>
                                 <Loader2 className="w-4 h-4 animate-spin" />
-                                <span>Signing in...</span>
+                                <span>{t("Signing in...")}</span>
                             </>
                         ) : (
-                            <span>Sign In</span>
+                            <span>{t("Sign In")}</span>
                         )}
                     </button>
                 </form>
@@ -340,10 +342,10 @@ export default function Login() {
                     <Shield className="w-8 h-8 text-primary-600 dark:text-primary-400" />
                 </div>
                 <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">
-                    Two-Factor Authentication
+                    {t("Two-Factor Authentication")}
                 </h1>
                 <p className="text-surface-500 dark:text-surface-400 mt-2 text-sm">
-                    Enter the 6-digit code from your authenticator app
+                    {t("Enter the 6-digit code from your authenticator app")}
                 </p>
             </div>
 
@@ -358,7 +360,7 @@ export default function Login() {
             <form onSubmit={handle2FASubmit} className="space-y-5">
                 <div>
                         <label htmlFor="twoFactorCode" className="block text-sm font-medium text-surface-900 dark:text-surface-200 mb-1.5">
-                            Verification Code
+                            {t("Verification Code")}
                         </label>
                         <input
                             id="twoFactorCode"
@@ -386,10 +388,10 @@ export default function Login() {
                     {isLoading ? (
                         <>
                             <Loader2 className="w-4 h-4 animate-spin" />
-                            <span>Verifying...</span>
+                            <span>{t("Verifying...")}</span>
                         </>
                     ) : (
-                        <span>Verify & Sign in</span>
+                        <span>{t("Verify & Sign in")}</span>
                     )}
                 </button>
             </form>
@@ -401,7 +403,7 @@ export default function Login() {
                     onClick={handleBackToCredentials}
                     className="text-sm text-surface-500 hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200"
                 >
-                    &larr; Back to login
+                    {t("&larr; Back to login")}
                 </button>
             </div>
         </div>

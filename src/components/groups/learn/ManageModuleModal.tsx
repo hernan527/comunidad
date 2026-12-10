@@ -1,3 +1,4 @@
+import { t, localizedError } from '@/lib/locale';
 import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Loader2, Image as ImageIcon } from 'lucide-react';
@@ -68,7 +69,7 @@ export default function ManageModuleModal({
             const result = await uploadImage(file);
             setThumbnailUrl(result.url);
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Failed to upload image');
+            setError(localizedError(err, "Failed to upload image"));
         } finally {
             setIsUploading(false);
         }
@@ -102,7 +103,7 @@ export default function ManageModuleModal({
             onSuccess();
         } catch (err) {
             console.error('Error saving module:', err);
-            setError(err instanceof Error ? err.message : 'Failed to save module');
+            setError(localizedError(err, "Failed to save module"));
         } finally {
             setIsSubmitting(false);
         }
@@ -122,7 +123,7 @@ export default function ManageModuleModal({
                 {/* Header */}
                 <div className="flex items-center justify-between px-6 py-4 border-b border-surface-200 dark:border-surface-700">
                     <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-50">
-                        {isEditing ? 'Edit Module' : 'Create Module'}
+                        {isEditing ? t("Edit Module") : t("Create Module")}
                     </h2>
                     <button
                         onClick={onClose}
@@ -137,13 +138,13 @@ export default function ManageModuleModal({
                     {/* Thumbnail */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Thumbnail
+                            {t("Thumbnail")}
                         </label>
                         {thumbnailUrl ? (
                             <div className="relative w-full h-40 rounded-lg overflow-hidden border border-surface-200 dark:border-surface-700">
                                 <img
                                     src={thumbnailUrl}
-                                    alt="Module thumbnail"
+                                    alt={t("Module thumbnail")}
                                     className="w-full h-full object-cover"
                                 />
                                 <button
@@ -167,7 +168,7 @@ export default function ManageModuleModal({
                                     <>
                                         <ImageIcon className="w-8 h-8 text-surface-400" />
                                         <span className="text-sm text-surface-500 dark:text-surface-400">
-                                            Click to upload thumbnail
+                                            {t("Click to upload thumbnail")}
                                         </span>
                                     </>
                                 )}
@@ -185,13 +186,13 @@ export default function ManageModuleModal({
                     {/* Title */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1.5">
-                            Title <span className="text-red-500">*</span>
+                            {t("Title")} <span className="text-red-500">*</span>
                         </label>
                         <input
                             type="text"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            placeholder="e.g. Getting Started"
+                            placeholder={t("e.g. Getting Started")}
                             className="w-full px-3 py-2.5 border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             required
                         />
@@ -200,12 +201,12 @@ export default function ManageModuleModal({
                     {/* Description */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1.5">
-                            Description
+                            {t("Description")}
                         </label>
                         <textarea
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
-                            placeholder="What will students learn in this module?"
+                            placeholder={t("What will students learn in this module?")}
                             rows={3}
                             className="w-full px-3 py-2.5 border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
                         />
@@ -223,7 +224,7 @@ export default function ManageModuleModal({
                             onClick={onClose}
                             className="px-4 py-2 text-sm font-medium text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
                         >
-                            Cancel
+                            {t("Cancel")}
                         </button>
                         <button
                             type="submit"
@@ -231,7 +232,7 @@ export default function ManageModuleModal({
                             className="px-4 py-2 text-sm font-medium bg-primary-600 text-white rounded-lg hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
                         >
                             {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
-                            {isEditing ? 'Save Changes' : 'Create Module'}
+                            {isEditing ? t("Save Changes") : t("Create Module")}
                         </button>
                     </div>
                 </form>

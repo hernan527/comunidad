@@ -1,3 +1,4 @@
+import { t } from '@/lib/locale';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -179,12 +180,12 @@ export default function ShowcaseSubmit() {
 
         const file = files[0];
         if (!file.type.startsWith('image/')) {
-            setError('Please upload an image file');
+            setError(t("Please upload an image file"));
             return;
         }
 
         if (file.size > 5 * 1024 * 1024) {
-            setError('Thumbnail must be less than 5MB');
+            setError(t("Thumbnail must be less than 5MB"));
             return;
         }
 
@@ -196,7 +197,7 @@ export default function ShowcaseSubmit() {
             setThumbnailUrl(result.url);
         } catch (err) {
             console.error('Upload failed:', err);
-            setError('Failed to upload thumbnail');
+            setError(t("Failed to upload thumbnail"));
         } finally {
             setIsUploadingThumbnail(false);
         }
@@ -219,7 +220,7 @@ export default function ShowcaseSubmit() {
             }
         } catch (err) {
             console.error('Upload failed:', err);
-            setError('Failed to upload images');
+            setError(t("Failed to upload images"));
         } finally {
             setIsUploadingImages(false);
         }
@@ -321,7 +322,7 @@ export default function ShowcaseSubmit() {
             });
         } catch (err) {
             console.error('Error submitting showcase:', err);
-            setError('Failed to submit showcase. Please try again.');
+            setError(t("Failed to submit showcase. Please try again."));
         } finally {
             setIsSubmitting(false);
         }
@@ -333,7 +334,7 @@ export default function ShowcaseSubmit() {
             {showDraftNotice && (
                 <div className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg flex items-center justify-between">
                     <p className="text-sm text-green-700 dark:text-green-400">
-                        Your previous draft has been restored.
+                        {t("Your previous draft has been restored.")}
                     </p>
                     <button
                         onClick={() => setShowDraftNotice(false)}
@@ -354,20 +355,20 @@ export default function ShowcaseSubmit() {
                 </button>
                 <div className="flex-1">
                     <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-50">
-                        Submit Your Project
+                        {t("Submit Your Project")}
                     </h1>
                     <p className="text-surface-500 dark:text-surface-400 mt-1">
-                        Share what you've built with the community
+                        {t("Share what you've built with the community")}
                     </p>
                 </div>
                 {hasDraft && (
                     <button
                         onClick={clearDraft}
                         className="flex items-center gap-2 px-3 py-2 text-sm text-surface-600 dark:text-surface-400 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
-                        title="Clear saved draft and start fresh"
+                        title={t("Clear saved draft and start fresh")}
                     >
                         <RotateCcw className="w-4 h-4" />
-                        <span className="hidden sm:inline">Clear Draft</span>
+                        <span className="hidden sm:inline">{t("Clear Draft")}</span>
                     </button>
                 )}
             </div>
@@ -388,7 +389,7 @@ export default function ShowcaseSubmit() {
                             {s}
                         </div>
                         <span className={`text-sm hidden sm:block ${step >= s ? 'text-surface-900 dark:text-surface-100' : 'text-surface-500'}`}>
-                            {s === 1 ? 'Basic Info' : s === 2 ? 'Description' : 'Media & Tags'}
+                            {s === 1 ? t("Basic Info") : s === 2 ? t("Description") : t("Media & Tags")}
                         </span>
                         {s < 3 && <div className={`flex-1 h-0.5 ${step > s ? 'bg-primary-600' : 'bg-surface-200 dark:bg-surface-700'}`} />}
                     </div>
@@ -407,37 +408,37 @@ export default function ShowcaseSubmit() {
                 <div className="space-y-6">
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Project Title *
+                            {t("Project Title *")}
                         </label>
                         <input
                             type="text"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            placeholder="My Awesome Project"
+                            placeholder={t("My Awesome Project")}
                             maxLength={255}
                             className="w-full px-4 py-3 bg-white dark:bg-surface-800 border border-surface-200 dark:border-surface-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                         />
-                        <p className="text-xs text-surface-500 mt-1">{title.length}/255 characters</p>
+                        <p className="text-xs text-surface-500 mt-1">{title.length}{t("/255 characters")}</p>
                     </div>
 
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Tagline * <span className="font-normal text-surface-500">(Short description)</span>
+                            {t("Tagline *")} <span className="font-normal text-surface-500">{t("(Short description)")}</span>
                         </label>
                         <input
                             type="text"
                             value={tagline}
                             onChange={(e) => setTagline(e.target.value)}
-                            placeholder="The best tool for doing amazing things"
+                            placeholder={t("The best tool for doing amazing things")}
                             maxLength={150}
                             className="w-full px-4 py-3 bg-white dark:bg-surface-800 border border-surface-200 dark:border-surface-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                         />
-                        <p className="text-xs text-surface-500 mt-1">{tagline.length}/150 characters (min 10)</p>
+                        <p className="text-xs text-surface-500 mt-1">{tagline.length}{t("/150 characters (min 10)")}</p>
                     </div>
 
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Project URL *
+                            {t("Project URL *")}
                         </label>
                         <div className="relative">
                             <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400" />
@@ -450,13 +451,13 @@ export default function ShowcaseSubmit() {
                             />
                         </div>
                         {url && !isValidUrl(url) && (
-                            <p className="text-xs text-red-500 mt-1">Please enter a valid URL</p>
+                            <p className="text-xs text-red-500 mt-1">{t("Please enter a valid URL")}</p>
                         )}
                     </div>
 
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Category *
+                            {t("Category *")}
                         </label>
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                             {CATEGORY_OPTIONS.map((cat) => (
@@ -484,7 +485,7 @@ export default function ShowcaseSubmit() {
                             disabled={!canProceedStep1}
                             className="px-6 py-2.5 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                         >
-                            Continue
+                            {t("Continue")}
                         </button>
                     </div>
                 </div>
@@ -495,24 +496,24 @@ export default function ShowcaseSubmit() {
                 <div className="space-y-6">
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Full Description *
+                            {t("Full Description *")}
                         </label>
                         <p className="text-xs text-surface-500 mb-3">
-                            Tell us about your project. What does it do? What problems does it solve?
+                            {t("Tell us about your project. What does it do? What problems does it solve?")}
                         </p>
                         <RichTextEditor
                             value={description}
                             onChange={setDescription}
-                            placeholder="Describe your project in detail..."
+                            placeholder={t("Describe your project in detail...")}
                         />
                         <p className="text-xs text-surface-500 mt-1">
-                            {description.replace(/<[^>]*>/g, '').length} characters (min 50)
+                            {description.replace(/<[^>]*>/g, '').length} {t("characters (min 50)")}
                         </p>
                     </div>
 
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Tech Stack
+                            {t("Tech Stack")}
                         </label>
                         <div className="flex gap-2 mb-3">
                             <input
@@ -553,14 +554,14 @@ export default function ShowcaseSubmit() {
                             onClick={() => setStep(1)}
                             className="px-6 py-2.5 text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg font-medium transition-colors"
                         >
-                            Back
+                            {t("Back")}
                         </button>
                         <button
                             onClick={() => setStep(3)}
                             disabled={!canProceedStep2}
                             className="px-6 py-2.5 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                         >
-                            Continue
+                            {t("Continue")}
                         </button>
                     </div>
                 </div>
@@ -572,10 +573,10 @@ export default function ShowcaseSubmit() {
                     {/* Thumbnail */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Thumbnail
+                            {t("Thumbnail")}
                         </label>
                         <p className="text-xs text-surface-500 mb-3">
-                            Featured image for your project (recommended: 1200x630)
+                            {t("Featured image for your project (recommended: 1200x630)")}
                         </p>
                         <div
                             {...thumbnailDropzone.getRootProps()}
@@ -594,7 +595,7 @@ export default function ShowcaseSubmit() {
                                 <div className="relative inline-block">
                                     <img
                                         src={thumbnailUrl}
-                                        alt="Thumbnail"
+                                        alt={t("Thumbnail")}
                                         className="max-h-48 rounded-lg mx-auto"
                                     />
                                     <button
@@ -611,7 +612,7 @@ export default function ShowcaseSubmit() {
                                 <>
                                     <Upload className="w-8 h-8 mx-auto text-surface-400 mb-2" />
                                     <p className="text-surface-600 dark:text-surface-400">
-                                        Drop image here or click to upload
+                                        {t("Drop image here or click to upload")}
                                     </p>
                                 </>
                             )}
@@ -621,10 +622,10 @@ export default function ShowcaseSubmit() {
                     {/* Screenshots */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Screenshots
+                            {t("Screenshots")}
                         </label>
                         <p className="text-xs text-surface-500 mb-3">
-                            Add up to 5 screenshots to showcase your project
+                            {t("Add up to 5 screenshots to showcase your project")}
                         </p>
                         <div
                             {...imagesDropzone.getRootProps()}
@@ -641,7 +642,7 @@ export default function ShowcaseSubmit() {
                                 <Loader2 className="w-6 h-6 mx-auto animate-spin text-primary-600" />
                             ) : (
                                 <p className="text-sm text-surface-600 dark:text-surface-400">
-                                    Drop images here or click to upload
+                                    {t("Drop images here or click to upload")}
                                 </p>
                             )}
                         </div>
@@ -649,7 +650,7 @@ export default function ShowcaseSubmit() {
                             <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
                                 {imageUrls.map((img, index) => (
                                     <div key={index} className="relative aspect-video rounded-lg overflow-hidden group">
-                                        <img src={img} alt={`Screenshot ${index + 1}`} className="w-full h-full object-cover" />
+                                        <img src={img} alt={`Captura ${index + 1}`} className="w-full h-full object-cover" />
                                         <button
                                             onClick={() => removeImage(index)}
                                             className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
@@ -665,7 +666,7 @@ export default function ShowcaseSubmit() {
                     {/* Tags */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Tags
+                            {t("Tags")}
                         </label>
                         <div className="flex flex-wrap gap-2">
                             {availableTags.map((tag) => {
@@ -695,10 +696,9 @@ export default function ShowcaseSubmit() {
                     <div className="flex items-start gap-3 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
                         <Info className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
                         <div className="text-sm text-blue-800 dark:text-blue-300">
-                            <p className="font-medium">Review Process</p>
+                            <p className="font-medium">{t("Review Process")}</p>
                             <p className="mt-1 text-blue-700 dark:text-blue-400">
-                                Your submission will be reviewed by our team before it appears on the showcase.
-                                This usually takes 24-48 hours.
+                                {t("Your submission will be reviewed by our team before it appears on the showcase. This usually takes 24-48 hours.")}
                             </p>
                         </div>
                     </div>
@@ -708,7 +708,7 @@ export default function ShowcaseSubmit() {
                             onClick={() => setStep(2)}
                             className="px-6 py-2.5 text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg font-medium transition-colors"
                         >
-                            Back
+                            {t("Back")}
                         </button>
                         <button
                             onClick={handleSubmit}
@@ -716,7 +716,7 @@ export default function ShowcaseSubmit() {
                             className="px-6 py-2.5 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 disabled:opacity-50 transition-colors flex items-center gap-2"
                         >
                             {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
-                            Submit for Review
+                            {t("Submit for Review")}
                         </button>
                     </div>
                 </div>

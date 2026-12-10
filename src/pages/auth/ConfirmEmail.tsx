@@ -1,3 +1,4 @@
+import { t, localizedError } from '@/lib/locale';
 import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { Mail, RefreshCw, LogOut, CheckCircle } from 'lucide-react';
@@ -40,7 +41,7 @@ export default function ConfirmEmail() {
         } catch (error) {
             console.error('Error resending confirmation email:', error);
             setResendStatus('error');
-            setErrorMessage(error instanceof Error ? error.message : 'Failed to resend email');
+            setErrorMessage(localizedError(error, "Failed to resend email"));
         }
     };
 
@@ -63,12 +64,12 @@ export default function ConfirmEmail() {
 
                     {/* Title */}
                     <h1 className="text-2xl font-bold text-surface-900 dark:text-white mb-2">
-                        Confirm Your Email
+                        {t("Confirm Your Email")}
                     </h1>
 
                     {/* Description */}
                     <p className="text-surface-600 dark:text-surface-400 mb-6">
-                        We've sent a confirmation link to:
+                        {t("We've sent a confirmation link to:")}
                     </p>
 
                     {/* Email display */}
@@ -81,12 +82,12 @@ export default function ConfirmEmail() {
                     {/* Instructions */}
                     <div className="text-left bg-surface-50 dark:bg-surface-700/50 rounded-lg p-4 mb-6">
                         <p className="text-sm text-surface-600 dark:text-surface-400 mb-3">
-                            Please check your inbox and:
+                            {t("Please check your inbox and:")}
                         </p>
                         <ol className="text-sm text-surface-600 dark:text-surface-400 space-y-2 list-decimal list-inside">
-                            <li>Open the email from {APP_CONFIG.name}</li>
-                            <li>Click the confirmation link</li>
-                            <li>Return here and refresh the page</li>
+                            <li>{t("Open the email from")} {APP_CONFIG.name}</li>
+                            <li>{t("Click the confirmation link")}</li>
+                            <li>{t("Return here and refresh the page")}</li>
                         </ol>
                     </div>
 
@@ -94,7 +95,7 @@ export default function ConfirmEmail() {
                     {resendStatus === 'sent' && (
                         <div className="flex items-center justify-center gap-2 text-green-600 dark:text-green-400 mb-4">
                             <CheckCircle className="w-5 h-5" />
-                            <span className="text-sm">Confirmation email sent!</span>
+                            <span className="text-sm">{t("Confirmation email sent!")}</span>
                         </div>
                     )}
 
@@ -114,17 +115,17 @@ export default function ConfirmEmail() {
                             {resendStatus === 'sending' ? (
                                 <>
                                     <RefreshCw className="w-5 h-5 animate-spin" />
-                                    Sending...
+                                    {t("Sending...")}
                                 </>
                             ) : resendStatus === 'sent' ? (
                                 <>
                                     <CheckCircle className="w-5 h-5" />
-                                    Email Sent
+                                    {t("Email Sent")}
                                 </>
                             ) : (
                                 <>
                                     <RefreshCw className="w-5 h-5" />
-                                    Resend Confirmation Email
+                                    {t("Resend Confirmation Email")}
                                 </>
                             )}
                         </button>
@@ -134,7 +135,7 @@ export default function ConfirmEmail() {
                             className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-surface-100 hover:bg-surface-200 dark:bg-surface-700 dark:hover:bg-surface-600 text-surface-700 dark:text-surface-300 rounded-lg font-medium transition-colors"
                         >
                             <RefreshCw className="w-5 h-5" />
-                            I've Confirmed - Refresh
+                            {t("I've Confirmed - Refresh")}
                         </button>
 
                         <button
@@ -142,13 +143,13 @@ export default function ConfirmEmail() {
                             className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-surface-600 dark:text-surface-400 hover:text-surface-900 dark:hover:text-white transition-colors"
                         >
                             <LogOut className="w-5 h-5" />
-                            Sign Out
+                            {t("Sign Out")}
                         </button>
                     </div>
 
                     {/* Help text */}
                     <p className="text-xs text-surface-500 dark:text-surface-500 mt-6">
-                        Didn't receive the email? Check your spam folder or try resending.
+                        {t("Didn't receive the email? Check your spam folder or try resending.")}
                     </p>
                 </div>
             </div>

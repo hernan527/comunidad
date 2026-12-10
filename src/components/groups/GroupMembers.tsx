@@ -1,3 +1,4 @@
+import { t, localizedError } from '@/lib/locale';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Users, Crown, Shield, ChevronRight, MoreVertical, UserMinus, ShieldPlus, ShieldMinus, Loader2 } from 'lucide-react';
@@ -114,12 +115,12 @@ export default function GroupMembers({
             onMemberChange?.();
         } catch (error) {
             console.error('Error updating role:', error);
-            alert(error instanceof Error ? error.message : 'Failed to update role');
+            alert(localizedError(error, "Failed to update role"));
         }
     };
 
     const handleRemoveMember = async (memberId: string) => {
-        if (!confirm('Are you sure you want to remove this member?')) return;
+        if (!confirm(t("Are you sure you want to remove this member?"))) return;
 
         try {
             await removeMember(groupId, memberId);
@@ -129,7 +130,7 @@ export default function GroupMembers({
             onMemberChange?.();
         } catch (error) {
             console.error('Error removing member:', error);
-            alert(error instanceof Error ? error.message : 'Failed to remove member');
+            alert(localizedError(error, "Failed to remove member"));
         }
     };
 
@@ -149,7 +150,7 @@ export default function GroupMembers({
             <div className="card p-6">
                 <h3 className="font-semibold text-surface-900 dark:text-surface-50 mb-4 flex items-center gap-2">
                     <Users className="w-5 h-5" />
-                    Members
+                    {t("Members")}
                 </h3>
                 <div className="space-y-3">
                     {[...Array(3)].map((_, i) => (
@@ -170,7 +171,7 @@ export default function GroupMembers({
             <div className="card p-6">
                 <h3 className="font-semibold text-surface-900 dark:text-surface-50 mb-4 flex items-center gap-2">
                     <Users className="w-5 h-5" />
-                    Members
+                    {t("Members")}
                 </h3>
                 <div className="space-y-3">
                     {members.map((member) => (
@@ -206,7 +207,7 @@ export default function GroupMembers({
                         to="/members"
                         className="flex items-center justify-center gap-1 mt-4 pt-4 border-t border-surface-100 dark:border-surface-700 text-sm text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium"
                     >
-                        View all members
+                        {t("View all members")}
                         <ChevronRight className="w-4 h-4" />
                     </Link>
                 )}
@@ -220,7 +221,7 @@ export default function GroupMembers({
             <div className="p-6 border-b border-surface-100 dark:border-surface-700">
                 <h3 className="font-semibold text-surface-900 dark:text-surface-50 flex items-center gap-2">
                     <Users className="w-5 h-5" />
-                    Members ({members.length}{hasMore ? '+' : ''})
+                    {t("Members (")}{members.length}{hasMore ? '+' : ''})
                 </h3>
             </div>
             <div className="divide-y divide-surface-100 dark:divide-surface-700">
@@ -285,7 +286,7 @@ export default function GroupMembers({
                                                 className="w-full flex items-center gap-2 px-4 py-2 text-sm text-surface-700 dark:text-surface-300 hover:bg-surface-50 dark:hover:bg-surface-700"
                                             >
                                                 <ShieldPlus className="w-4 h-4" />
-                                                Make Moderator
+                                                {t("Make Moderator")}
                                             </button>
                                         )}
                                         {canPromote && member.role === 'moderator' && (
@@ -295,14 +296,14 @@ export default function GroupMembers({
                                                     className="w-full flex items-center gap-2 px-4 py-2 text-sm text-surface-700 dark:text-surface-300 hover:bg-surface-50 dark:hover:bg-surface-700"
                                                 >
                                                     <Crown className="w-4 h-4" />
-                                                    Make Admin
+                                                    {t("Make Admin")}
                                                 </button>
                                                 <button
                                                     onClick={() => handleRoleChange(member.user_id, 'member')}
                                                     className="w-full flex items-center gap-2 px-4 py-2 text-sm text-surface-700 dark:text-surface-300 hover:bg-surface-50 dark:hover:bg-surface-700"
                                                 >
                                                     <ShieldMinus className="w-4 h-4" />
-                                                    Remove Moderator
+                                                    {t("Remove Moderator")}
                                                 </button>
                                             </>
                                         )}
@@ -311,7 +312,7 @@ export default function GroupMembers({
                                             className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20"
                                         >
                                             <UserMinus className="w-4 h-4" />
-                                            Remove from Classroom
+                                            {t("Remove from Classroom")}
                                         </button>
                                     </div>
                                 )}
@@ -326,11 +327,11 @@ export default function GroupMembers({
                         {loadingMore ? (
                             <div className="flex items-center justify-center gap-2 text-surface-500 dark:text-surface-400">
                                 <Loader2 className="w-5 h-5 animate-spin" />
-                                <span className="text-sm">Loading more members...</span>
+                                <span className="text-sm">{t("Loading more members...")}</span>
                             </div>
                         ) : (
                             <span className="text-sm text-surface-400 dark:text-surface-500">
-                                Scroll for more
+                                {t("Scroll for more")}
                             </span>
                         )}
                     </div>

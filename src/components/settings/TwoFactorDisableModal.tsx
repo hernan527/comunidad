@@ -1,3 +1,4 @@
+import { t, localizedError } from '@/lib/locale';
 import { useState } from 'react';
 import { X, Loader2, AlertCircle, ShieldOff } from 'lucide-react';
 import { supabase } from '@/services/supabase';
@@ -23,7 +24,7 @@ export default function TwoFactorDisableModal({ isOpen, onClose, onSuccess }: Tw
 
     const handleDisable = async () => {
         if (verificationCode.length !== 6) {
-            setError('Please enter a 6-digit code');
+            setError(t("Please enter a 6-digit code"));
             return;
         }
 
@@ -57,7 +58,7 @@ export default function TwoFactorDisableModal({ isOpen, onClose, onSuccess }: Tw
             onSuccess();
             onClose();
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Failed to disable 2FA');
+            setError(localizedError(err, "Failed to disable 2FA"));
         } finally {
             setIsLoading(false);
         }
@@ -87,13 +88,13 @@ export default function TwoFactorDisableModal({ isOpen, onClose, onSuccess }: Tw
                             <ShieldOff className="w-5 h-5 text-red-600 dark:text-red-400" />
                         </div>
                         <h2 id="two-factor-disable-title" className="text-lg font-semibold text-surface-900 dark:text-surface-100">
-                            Disable Two-Factor Authentication
+                            {t("Disable Two-Factor Authentication")}
                         </h2>
                     </div>
                     <button
                         onClick={handleClose}
                         disabled={isLoading}
-                        aria-label="Close two-factor authentication dialog"
+                        aria-label={t("Close two-factor authentication dialog")}
                         className="p-2 text-surface-500 hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
                     >
                         <X className="w-5 h-5" />
@@ -105,8 +106,7 @@ export default function TwoFactorDisableModal({ isOpen, onClose, onSuccess }: Tw
                     {/* Warning */}
                     <div className="p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
                         <p className="text-sm text-yellow-700 dark:text-yellow-400">
-                            <strong>Warning:</strong> Disabling 2FA will make your account less secure.
-                            You will only need your password to sign in.
+                            <strong>{t("Warning:")}</strong> {t("Disabling 2FA will make your account less secure. You will only need your password to sign in.")}
                         </p>
                     </div>
 
@@ -121,7 +121,7 @@ export default function TwoFactorDisableModal({ isOpen, onClose, onSuccess }: Tw
                     {/* Verification code */}
                     <div>
                         <label htmlFor="disable-two-factor-code" className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Enter your 2FA code to confirm
+                            {t("Enter your 2FA code to confirm")}
                         </label>
                         <input
                             id="disable-two-factor-code"
@@ -148,7 +148,7 @@ export default function TwoFactorDisableModal({ isOpen, onClose, onSuccess }: Tw
                             disabled={isLoading}
                             className="flex-1 px-4 py-2.5 border border-surface-300 dark:border-surface-600 text-surface-700 dark:text-surface-300 rounded-lg font-medium hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors disabled:opacity-50"
                         >
-                            Cancel
+                            {t("Cancel")}
                         </button>
                         <button
                             onClick={handleDisable}
@@ -158,10 +158,10 @@ export default function TwoFactorDisableModal({ isOpen, onClose, onSuccess }: Tw
                             {isLoading ? (
                                 <>
                                     <Loader2 className="w-4 h-4 animate-spin" />
-                                    <span>Disabling...</span>
+                                    <span>{t("Disabling...")}</span>
                                 </>
                             ) : (
-                                <span>Disable 2FA</span>
+                                <span>{t("Disable 2FA")}</span>
                             )}
                         </button>
                     </div>

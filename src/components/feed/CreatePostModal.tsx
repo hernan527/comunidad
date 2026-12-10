@@ -1,3 +1,4 @@
+import { t, localizedError } from '@/lib/locale';
 import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Image as ImageIcon, Link as LinkIcon, Loader2, Trash2, Upload } from 'lucide-react';
@@ -104,7 +105,7 @@ export default function CreatePostModal({
 
                 // Validate file size (max 10MB)
                 if (file.size > 10 * 1024 * 1024) {
-                    setError(`File ${file.name} is too large. Maximum size is 10MB.`);
+                    setError(`El archivo ${file.name} supera el límite de 10 MB.`);
                     continue;
                 }
 
@@ -129,7 +130,7 @@ export default function CreatePostModal({
             }
         } catch (err) {
             console.error('Upload failed:', err);
-            setError(err instanceof Error ? err.message : 'Failed to upload images');
+            setError(localizedError(err, "Failed to upload images"));
         } finally {
             setIsUploading(false);
             setUploadProgress(0);
@@ -196,7 +197,7 @@ export default function CreatePostModal({
             onSuccess();
             onClose();
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Failed to save post');
+            setError(localizedError(err, "Failed to save post"));
         } finally {
             setIsSubmitting(false);
         }
@@ -214,7 +215,7 @@ export default function CreatePostModal({
             <div className="relative bg-white dark:bg-surface-900 rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-hidden animate-fade-in flex flex-col">
                 <div className="flex items-center justify-between p-4 border-b border-surface-200 dark:border-surface-700">
                     <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-50">
-                        {editingPost ? 'Edit Post' : 'Create Post'}
+                        {editingPost ? t("Edit Post") : t("Create Post")}
                     </h2>
                     <button
                         onClick={onClose}
@@ -260,7 +261,7 @@ export default function CreatePostModal({
                             type="text"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            placeholder="Add a title (optional)"
+                            placeholder={t("Add a title (optional)")}
                             className="w-full px-4 py-3 text-lg font-medium text-surface-900 dark:text-surface-100 placeholder-surface-400 dark:placeholder-surface-500 bg-surface-50 dark:bg-surface-800 border border-surface-200 dark:border-surface-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
                         />
                     </div>
@@ -271,7 +272,7 @@ export default function CreatePostModal({
                                 key={editorKey}
                                 value={content}
                                 onChange={setContent}
-                                placeholder="What would you like to share with the community?"
+                                placeholder={t("What would you like to share with the community?")}
                                 initialValue={editingPost?.content || ''}
                             />
                         </Suspense>
@@ -294,7 +295,7 @@ export default function CreatePostModal({
                                 <>
                                     <Loader2 className="w-8 h-8 text-primary-500 animate-spin" />
                                     <p className="text-sm text-surface-600 dark:text-surface-400">
-                                        Uploading... {uploadProgress}%
+                                        {t("Uploading...")} {uploadProgress}%
                                     </p>
                                 </>
                             ) : (
@@ -302,10 +303,10 @@ export default function CreatePostModal({
                                     <Upload className={`w-8 h-8 ${isDragActive ? 'text-primary-500' : 'text-surface-400 dark:text-surface-500'}`} />
                                     <div>
                                         <p className="text-sm font-medium text-surface-700 dark:text-surface-300">
-                                            {isDragActive ? 'Drop images here' : 'Drag & drop images, or click to select'}
+                                            {isDragActive ? t("Drop images here") : t("Drag & drop images, or click to select")}
                                         </p>
                                         <p className="text-xs text-surface-400 dark:text-surface-500 mt-1">
-                                            PNG, JPG, GIF, WebP up to 10MB each
+                                            {t("PNG, JPG, GIF, WebP up to 10MB each")}
                                         </p>
                                     </div>
                                 </>
@@ -339,7 +340,7 @@ export default function CreatePostModal({
 
                     {categories.length > 0 && (
                         <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-sm text-surface-500 dark:text-surface-400">Category:</span>
+                            <span className="text-sm text-surface-500 dark:text-surface-400">{t("Category:")}</span>
                             {categories.map((cat) => (
                                 <button
                                     key={cat.id}
@@ -369,7 +370,7 @@ export default function CreatePostModal({
                             onClick={open}
                             disabled={isUploading}
                             className="p-2 hover:bg-surface-200 dark:hover:bg-surface-700 rounded-full transition-colors text-surface-500 dark:text-surface-400 disabled:opacity-50"
-                            title="Add images"
+                            title={t("Add images")}
                         >
                             {isUploading ? (
                                 <Loader2 className="w-5 h-5 animate-spin" />
@@ -379,13 +380,13 @@ export default function CreatePostModal({
                         </button>
                         <button
                             className="p-2 hover:bg-surface-200 dark:hover:bg-surface-700 rounded-full transition-colors text-surface-500 dark:text-surface-400"
-                            title="Add link"
+                            title={t("Add link")}
                         >
                             <LinkIcon className="w-5 h-5" />
                         </button>
                         {assets.length > 0 && (
                             <span className="text-xs text-surface-500 dark:text-surface-400 ml-2">
-                                {assets.length} image{assets.length !== 1 ? 's' : ''} attached
+                                {assets.length} {t("image")}{assets.length !== 1 ? 's' : ''} {t("attached")}
                             </span>
                         )}
                     </div>

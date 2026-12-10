@@ -1,4 +1,5 @@
-import { format, isToday, isYesterday } from 'date-fns';
+import { t, format } from '@/lib/locale';
+import { isToday, isYesterday } from 'date-fns';
 import type { MessageWithSender } from '../../services/message';
 import { Image as ImageIcon } from 'lucide-react';
 import { useState } from 'react';
@@ -8,7 +9,7 @@ import type { Asset } from '@/types/database';
 function MessageAttachment({ asset, isSent, onOpen }: { asset: Asset; isSent: boolean; onOpen: (url: string) => void }) {
   const { url, error, isLoading } = useAssetUrl(asset.file_url);
   if (isLoading) return <div className="h-20 rounded-lg animate-pulse bg-black/10" />;
-  if (error || !url) return <p className="text-xs opacity-80">Attachment unavailable</p>;
+  if (error || !url) return <p className="text-xs opacity-80">{t("Attachment unavailable")}</p>;
   if (asset.asset_type === 'image') {
     return (
       <button onClick={() => onOpen(url)} className="block rounded-lg overflow-hidden hover:opacity-90 transition-opacity">
@@ -37,11 +38,11 @@ export default function MessageBubble({ message, isSent, showTimestamp = true }:
     const messageDate = new Date(date);
 
     if (isToday(messageDate)) {
-      return format(messageDate, 'h:mm a');
+      return format(messageDate, 'HH:mm');
     } else if (isYesterday(messageDate)) {
-      return `Yesterday ${format(messageDate, 'h:mm a')}`;
+      return `Ayer ${format(messageDate, 'HH:mm')}`;
     } else {
-      return format(messageDate, 'MMM d, h:mm a');
+      return format(messageDate, 'd MMM, HH:mm');
     }
   };
 
@@ -84,7 +85,7 @@ export default function MessageBubble({ message, isSent, showTimestamp = true }:
         >
           <img
             src={selectedImage}
-            alt="Full size"
+            alt={t("Full size")}
             className="max-w-full max-h-full object-contain"
             onClick={(e) => e.stopPropagation()}
           />

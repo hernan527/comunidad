@@ -1,3 +1,4 @@
+import { t } from '@/lib/locale';
 interface VideoEmbedProps {
     url: string;
 }
@@ -31,7 +32,7 @@ export default function VideoEmbed({ url }: VideoEmbedProps) {
                 className="absolute inset-0 w-full h-full"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
-                title="Video embed"
+                title={t("Video embed")}
             />
         </div>
     );

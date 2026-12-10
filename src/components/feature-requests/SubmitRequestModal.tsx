@@ -1,3 +1,4 @@
+import { t, localizedError } from '@/lib/locale';
 import { useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Loader2, Lightbulb, Bug, Sparkles, Upload, Trash2 } from 'lucide-react';
@@ -16,9 +17,9 @@ interface SubmitRequestModalProps {
 }
 
 const REQUEST_TYPES: { value: FeatureRequestType; label: string; icon: typeof Lightbulb; description: string }[] = [
-    { value: 'feature_request', label: 'Feature Request', icon: Lightbulb, description: 'Suggest a new feature' },
-    { value: 'bug_report', label: 'Bug Report', icon: Bug, description: 'Report something broken' },
-    { value: 'improvement', label: 'Improvement', icon: Sparkles, description: 'Improve existing functionality' },
+    { value: 'feature_request', label: t("Feature Request"), icon: Lightbulb, description: t("Suggest a new feature") },
+    { value: 'bug_report', label: t("Bug Report"), icon: Bug, description: t("Report something broken") },
+    { value: 'improvement', label: t("Improvement"), icon: Sparkles, description: t("Improve existing functionality") },
 ];
 
 export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: SubmitRequestModalProps) {
@@ -53,7 +54,7 @@ export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: Submi
                 }
 
                 if (file.size > 10 * 1024 * 1024) {
-                    setError(`File ${file.name} is too large. Maximum size is 10MB.`);
+                    setError(`El archivo ${file.name} supera el límite de 10 MB.`);
                     continue;
                 }
 
@@ -76,7 +77,7 @@ export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: Submi
             }
         } catch (err) {
             console.error('Upload failed:', err);
-            setError(err instanceof Error ? err.message : 'Failed to upload images');
+            setError(localizedError(err, "Failed to upload images"));
         } finally {
             setIsUploading(false);
             setUploadProgress(0);
@@ -136,7 +137,7 @@ export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: Submi
             onClose();
         } catch (err) {
             console.error('Error submitting request:', err);
-            setError('Failed to submit request. Please try again.');
+            setError(t("Failed to submit request. Please try again."));
         } finally {
             setIsSubmitting(false);
         }
@@ -157,7 +158,7 @@ export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: Submi
                 {/* Header */}
                 <div className="flex items-center justify-between px-6 py-4 border-b border-surface-200 dark:border-surface-700">
                     <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">
-                        Submit Request
+                        {t("Submit Request")}
                     </h2>
                     <button
                         onClick={onClose}
@@ -174,7 +175,7 @@ export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: Submi
                     {/* Type selector */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Type
+                            {t("Type")}
                         </label>
                         <div className="grid grid-cols-3 gap-2">
                             {REQUEST_TYPES.map((rt) => {
@@ -203,40 +204,40 @@ export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: Submi
                     {/* Title */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1.5">
-                            Title
+                            {t("Title")}
                         </label>
                         <input
                             type="text"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            placeholder="Brief summary of your request..."
+                            placeholder={t("Brief summary of your request...")}
                             maxLength={255}
                             className="w-full px-3 py-2.5 rounded-lg border border-surface-300 dark:border-surface-600 bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100 placeholder-surface-400 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
                         />
                         <p className="text-xs text-surface-400 mt-1">
-                            {title.length}/255 characters (min 5)
+                            {title.length}{t("/255 characters (min 5)")}
                         </p>
                     </div>
 
                     {/* Description */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1.5">
-                            Description
+                            {t("Description")}
                         </label>
                         <RichTextEditor
                             value={description}
                             onChange={setDescription}
-                            placeholder="Describe your request in detail..."
+                            placeholder={t("Describe your request in detail...")}
                         />
                         <p className="text-xs text-surface-400 mt-1">
-                            Min 20 characters of text
+                            {t("Min 20 characters of text")}
                         </p>
                     </div>
 
                     {/* Image Upload Zone */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1.5">
-                            Screenshots (optional)
+                            {t("Screenshots (optional)")}
                         </label>
                         <div
                             onClick={open}
@@ -254,17 +255,17 @@ export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: Submi
                                     <>
                                         <Loader2 className="w-6 h-6 text-primary-500 animate-spin" />
                                         <p className="text-sm text-surface-600 dark:text-surface-400">
-                                            Uploading... {uploadProgress}%
+                                            {t("Uploading...")} {uploadProgress}%
                                         </p>
                                     </>
                                 ) : (
                                     <>
                                         <Upload className={`w-6 h-6 ${isDragActive ? 'text-primary-500' : 'text-surface-400 dark:text-surface-500'}`} />
                                         <p className="text-sm text-surface-600 dark:text-surface-400">
-                                            {isDragActive ? 'Drop images here' : 'Drag & drop images, or click to select'}
+                                            {isDragActive ? t("Drop images here") : t("Drag & drop images, or click to select")}
                                         </p>
                                         <p className="text-xs text-surface-400 dark:text-surface-500">
-                                            PNG, JPG, GIF, WebP up to 10MB each
+                                            {t("PNG, JPG, GIF, WebP up to 10MB each")}
                                         </p>
                                     </>
                                 )}
@@ -309,7 +310,7 @@ export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: Submi
                     <div className="flex items-center gap-2">
                         {assets.length > 0 && (
                             <span className="text-xs text-surface-500 dark:text-surface-400">
-                                {assets.length} image{assets.length !== 1 ? 's' : ''} attached
+                                {assets.length} {t("image")}{assets.length !== 1 ? 's' : ''} {t("attached")}
                             </span>
                         )}
                     </div>
@@ -318,7 +319,7 @@ export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: Submi
                             onClick={onClose}
                             className="px-4 py-2 rounded-lg text-sm font-medium text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-800 transition-colors"
                         >
-                            Cancel
+                            {t("Cancel")}
                         </button>
                         <button
                             onClick={handleSubmit}
@@ -328,7 +329,7 @@ export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: Submi
                             {isSubmitting ? (
                                 <>
                                     <Loader2 className="w-4 h-4 animate-spin" />
-                                    Submitting...
+                                    {t("Submitting...")}
                                 </>
                             ) : (
                                 'Submit Request'

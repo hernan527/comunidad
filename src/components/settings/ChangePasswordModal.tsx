@@ -1,3 +1,4 @@
+import { t, localizedError } from '@/lib/locale';
 import { useState } from 'react';
 import { X, Eye, EyeOff, Loader2, Check, AlertCircle, Lock } from 'lucide-react';
 import { supabase } from '@/services/supabase';
@@ -51,7 +52,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
 
         // Validation
         if (!currentPassword) {
-            setError('Current password is required');
+            setError(t("Current password is required"));
             return;
         }
 
@@ -62,12 +63,12 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
         }
 
         if (newPassword !== confirmPassword) {
-            setError('New passwords do not match');
+            setError(t("New passwords do not match"));
             return;
         }
 
         if (currentPassword === newPassword) {
-            setError('New password must be different from current password');
+            setError(t("New password must be different from current password"));
             return;
         }
 
@@ -94,7 +95,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(data.error || 'Failed to change password');
+                throw new Error(data.error || t("Failed to change password"));
             }
 
             setSuccess(true);
@@ -104,7 +105,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                 handleClose();
             }, 2000);
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Failed to change password');
+            setError(localizedError(err, "Failed to change password"));
         } finally {
             setIsLoading(false);
         }
@@ -129,7 +130,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                             <Lock className="w-5 h-5 text-primary-600 dark:text-primary-400" />
                         </div>
                         <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">
-                            Change Password
+                            {t("Change Password")}
                         </h2>
                     </div>
                     <button
@@ -147,7 +148,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                     {success && (
                         <div className="p-4 bg-green-50 dark:bg-green-900/30 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-lg flex items-center gap-3">
                             <Check className="w-5 h-5 flex-shrink-0" />
-                            <span>Password changed successfully!</span>
+                            <span>{t("Password changed successfully!")}</span>
                         </div>
                     )}
 
@@ -164,7 +165,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                             {/* Current Password */}
                             <div>
                                 <label htmlFor="currentPassword" className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                                    Current Password
+                                    {t("Current Password")}
                                 </label>
                                 <div className="relative">
                                     <input
@@ -172,7 +173,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                                         type={showCurrentPassword ? 'text' : 'password'}
                                         value={currentPassword}
                                         onChange={(e) => setCurrentPassword(e.target.value)}
-                                        placeholder="Enter your current password"
+                                        placeholder={t("Enter your current password")}
                                         className="input pr-10"
                                         disabled={isLoading}
                                         autoComplete="current-password"
@@ -194,7 +195,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                             {/* New Password */}
                             <div>
                                 <label htmlFor="newPassword" className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                                    New Password
+                                    {t("New Password")}
                                 </label>
                                 <div className="relative">
                                     <input
@@ -202,7 +203,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                                         type={showNewPassword ? 'text' : 'password'}
                                         value={newPassword}
                                         onChange={(e) => setNewPassword(e.target.value)}
-                                        placeholder="Enter your new password"
+                                        placeholder={t("Enter your new password")}
                                         className="input pr-10"
                                         disabled={isLoading}
                                         autoComplete="new-password"
@@ -220,14 +221,14 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                                     </button>
                                 </div>
                                 <p className="text-xs text-surface-500 dark:text-surface-400 mt-1.5">
-                                    At least 8 characters with uppercase, lowercase, and a number
+                                    {t("At least 8 characters with uppercase, lowercase, and a number")}
                                 </p>
                             </div>
 
                             {/* Confirm Password */}
                             <div>
                                 <label htmlFor="confirmPassword" className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                                    Confirm New Password
+                                    {t("Confirm New Password")}
                                 </label>
                                 <div className="relative">
                                     <input
@@ -235,7 +236,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                                         type={showConfirmPassword ? 'text' : 'password'}
                                         value={confirmPassword}
                                         onChange={(e) => setConfirmPassword(e.target.value)}
-                                        placeholder="Confirm your new password"
+                                        placeholder={t("Confirm your new password")}
                                         className="input pr-10"
                                         disabled={isLoading}
                                         autoComplete="new-password"
@@ -262,7 +263,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                                     disabled={isLoading}
                                     className="flex-1 px-4 py-2.5 border border-surface-300 dark:border-surface-600 text-surface-700 dark:text-surface-300 rounded-lg font-medium hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors disabled:opacity-50"
                                 >
-                                    Cancel
+                                    {t("Cancel")}
                                 </button>
                                 <button
                                     type="submit"
@@ -272,10 +273,10 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                                     {isLoading ? (
                                         <>
                                             <Loader2 className="w-4 h-4 animate-spin" />
-                                            <span>Changing...</span>
+                                            <span>{t("Changing...")}</span>
                                         </>
                                     ) : (
-                                        <span>Change Password</span>
+                                        <span>{t("Change Password")}</span>
                                     )}
                                 </button>
                             </div>

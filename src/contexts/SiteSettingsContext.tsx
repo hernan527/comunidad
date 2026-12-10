@@ -1,3 +1,4 @@
+import { t } from '@/lib/locale';
 import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 import { supabase } from '@/services/supabase';
 
@@ -23,8 +24,8 @@ export interface SiteSettings {
 
 const DEFAULT_SETTINGS: SiteSettings = {
   site_name: import.meta.env.VITE_APP_NAME || 'Roost',
-  site_tagline: import.meta.env.VITE_APP_TAGLINE || 'Learn, Build, Grow Together',
-  site_description: import.meta.env.VITE_APP_DESCRIPTION || 'A community platform for learning, building, and growing together.',
+  site_tagline: import.meta.env.VITE_APP_TAGLINE || t("Learn, Build, Grow Together"),
+  site_description: import.meta.env.VITE_APP_DESCRIPTION || t("A community platform for learning, building, and growing together."),
   primary_color: '#0ea5e9',
   logo_url: '',
   logo_dark_url: '',
@@ -139,12 +140,19 @@ export function SiteSettingsProvider({ children }: { children: ReactNode }) {
         if (!merged.site_name) merged.site_name = DEFAULT_SETTINGS.site_name;
         if (!merged.site_tagline) merged.site_tagline = DEFAULT_SETTINGS.site_tagline;
 
+        if (merged.site_tagline === 'Learn, Build, Grow Together') {
+          merged.site_tagline = t("Learn, Build, Grow Together");
+        }
+        if (merged.site_description === 'A community platform for learning, building, and growing together.') {
+          merged.site_description = t("A community platform for learning, building, and growing together.");
+        }
+
         setSettings(merged);
         applyPrimaryColor(merged.primary_color);
         applyFavicon(merged.favicon_url);
 
         // Update document title
-        document.title = `${merged.site_name} - Community Platform`;
+        document.title = `${merged.site_name} - ${t("Community Platform")}`;
       }
     } catch (error) {
       console.error('Error loading site settings:', error);
@@ -181,7 +189,7 @@ export function SiteSettingsProvider({ children }: { children: ReactNode }) {
     setSettings(newSettings);
     applyPrimaryColor(newSettings.primary_color);
     applyFavicon(newSettings.favicon_url);
-    document.title = `${newSettings.site_name} - Community Platform`;
+    document.title = `${newSettings.site_name} - ${t("Community Platform")}`;
   }, [settings]);
 
   const uploadBrandingAsset = useCallback(async (file: File, type: 'logo' | 'logo_dark' | 'favicon'): Promise<string> => {

@@ -1,4 +1,4 @@
-import { formatDistanceToNow } from 'date-fns';
+import { t, formatDistanceToNow } from '@/lib/locale';
 import { ChevronDown, Shield, SlidersHorizontal } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 import { Category } from '@/types';
@@ -82,7 +82,7 @@ export default function CategoryFilter({
                                     : 'text-surface-700 dark:text-surface-300 hover:bg-surface-50 dark:hover:bg-surface-700'
                             }`}
                         >
-                            All Topics
+                            {t("All Topics")}
                         </button>
                         {categories.map(category => (
                             <button
@@ -166,7 +166,7 @@ export default function CategoryFilter({
                     `}
                 >
                     <Shield className="w-3.5 h-3.5" />
-                    Admin Posts
+                    {t("Admin Posts")}
                 </button>
             )}
         </div>

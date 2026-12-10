@@ -1,3 +1,4 @@
+import { t, locale } from '@/lib/locale';
 import { useCallback, useEffect, useState } from 'react';
 import { Trophy, Medal, Award } from 'lucide-react';
 import { getTopUsers } from '../../services';
@@ -81,7 +82,7 @@ export default function LeaderboardCard({
                 {leaderboard.length === 0 ? (
                     <div className="px-4 py-8 text-center text-gray-500 dark:text-gray-400">
                         <Award size={32} className="mx-auto mb-2 opacity-20" />
-                        <p className="text-sm">No data yet</p>
+                        <p className="text-sm">{t("No data yet")}</p>
                     </div>
                 ) : (
                     leaderboard.map((entry) => (
@@ -134,7 +135,7 @@ export default function LeaderboardCard({
                                 {/* Points */}
                                 <div className="flex-shrink-0">
                                     <span className="text-sm font-bold text-purple-600 dark:text-purple-400">
-                                        {(entry.total_points || 0).toLocaleString()}
+                                        {(entry.total_points || 0).toLocaleString(locale)}
                                     </span>
                                     <span className="text-xs text-gray-500 dark:text-gray-400 ml-1">pts</span>
                                 </div>
@@ -151,7 +152,7 @@ export default function LeaderboardCard({
                         href={groupId ? `/groups/${groupId}/leaderboard` : '/leaderboard'}
                         className="text-sm text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 font-medium flex items-center justify-center gap-1 group"
                     >
-                        View Full Leaderboard
+                        {t("View Full Leaderboard")}
                         <svg
                             className="w-4 h-4 group-hover:translate-x-1 transition-transform"
                             fill="none"

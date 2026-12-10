@@ -1,3 +1,4 @@
+import { t, locale, localizedError } from '@/lib/locale';
 import { useState, useEffect, useCallback } from 'react';
 import {
     RefreshCw,
@@ -39,10 +40,10 @@ import type { ActivationRequestStatus } from '@/types/database';
 // Status badge helper
 function StatusBadge({ status }: { status: ActivationRequestStatus }) {
     const config = {
-        pending: { label: 'Pending', color: 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400', icon: Clock },
-        in_progress: { label: 'In Progress', color: 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400', icon: Loader2 },
-        completed: { label: 'Completed', color: 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400', icon: CheckCircle },
-        rejected: { label: 'Rejected', color: 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400', icon: XCircle },
+        pending: { label: t("Pending"), color: 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400', icon: Clock },
+        in_progress: { label: t("In Progress"), color: 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400', icon: Loader2 },
+        completed: { label: t("Completed"), color: 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400', icon: CheckCircle },
+        rejected: { label: t("Rejected"), color: 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400', icon: XCircle },
     };
     const { label, color, icon: Icon } = config[status] || config.pending;
 
@@ -178,7 +179,7 @@ export default function AdminActivations() {
             await fetchStats();
         } catch (err) {
             console.error('Failed to create product:', err);
-            alert('Failed to create product');
+            alert(t("Failed to create product"));
         } finally {
             setSaving(false);
         }
@@ -212,14 +213,14 @@ export default function AdminActivations() {
             await fetchProducts();
         } catch (err) {
             console.error('Failed to update product:', err);
-            alert('Failed to update product');
+            alert(t("Failed to update product"));
         } finally {
             setSaving(false);
         }
     };
 
     const handleDeleteProduct = async (productId: string) => {
-        if (!confirm('Are you sure you want to delete this product? Existing requests will not be affected.')) {
+        if (!confirm(t("Are you sure you want to delete this product? Existing requests will not be affected."))) {
             return;
         }
         try {
@@ -228,7 +229,7 @@ export default function AdminActivations() {
             await fetchStats();
         } catch (err) {
             console.error('Failed to delete product:', err);
-            alert('Failed to delete product');
+            alert(t("Failed to delete product"));
         }
     };
 
@@ -279,7 +280,7 @@ export default function AdminActivations() {
 
             if (!response.ok) {
                 const error = await response.json();
-                throw new Error(error.error || 'Failed to process request');
+                throw new Error(error.error || t("Failed to process request"));
             }
 
             setSelectedRequest(null);
@@ -289,7 +290,7 @@ export default function AdminActivations() {
             await fetchStats();
         } catch (err) {
             console.error('Failed to process request:', err);
-            alert(err instanceof Error ? err.message : 'Failed to process request');
+            alert(localizedError(err, "Failed to process request"));
         } finally {
             setProcessing(false);
         }
@@ -310,10 +311,10 @@ export default function AdminActivations() {
                 <div>
                     <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100 flex items-center gap-3">
                         <Key className="w-7 h-7 text-primary-500" />
-                        Product Activations
+                        {t("Product Activations")}
                     </h1>
                     <p className="text-surface-500 dark:text-surface-400 mt-1">
-                        Manage activation products and process user requests
+                        {t("Manage activation products and process user requests")}
                     </p>
                 </div>
                 <button
@@ -325,7 +326,7 @@ export default function AdminActivations() {
                     className="flex items-center gap-2 px-4 py-2 bg-surface-100 dark:bg-surface-800 hover:bg-surface-200 dark:hover:bg-surface-700 rounded-lg text-surface-700 dark:text-surface-300 transition-colors"
                 >
                     <RefreshCw className="w-4 h-4" />
-                    Refresh
+                    {t("Refresh")}
                 </button>
             </div>
 
@@ -338,7 +339,7 @@ export default function AdminActivations() {
                         </div>
                         <div>
                             <p className="text-xl font-bold text-surface-900 dark:text-surface-100">{stats?.total_products || 0}</p>
-                            <p className="text-xs text-surface-500 dark:text-surface-400">Products</p>
+                            <p className="text-xs text-surface-500 dark:text-surface-400">{t("Products")}</p>
                         </div>
                     </div>
                 </div>
@@ -350,7 +351,7 @@ export default function AdminActivations() {
                         </div>
                         <div>
                             <p className="text-xl font-bold text-surface-900 dark:text-surface-100">{stats?.pending_requests || 0}</p>
-                            <p className="text-xs text-surface-500 dark:text-surface-400">Pending</p>
+                            <p className="text-xs text-surface-500 dark:text-surface-400">{t("Pending")}</p>
                         </div>
                     </div>
                 </div>
@@ -362,7 +363,7 @@ export default function AdminActivations() {
                         </div>
                         <div>
                             <p className="text-xl font-bold text-surface-900 dark:text-surface-100">{stats?.completed_this_month || 0}</p>
-                            <p className="text-xs text-surface-500 dark:text-surface-400">This Month</p>
+                            <p className="text-xs text-surface-500 dark:text-surface-400">{t("This Month")}</p>
                         </div>
                     </div>
                 </div>
@@ -374,7 +375,7 @@ export default function AdminActivations() {
                         </div>
                         <div>
                             <p className="text-xl font-bold text-surface-900 dark:text-surface-100">{stats?.total_requests || 0}</p>
-                            <p className="text-xs text-surface-500 dark:text-surface-400">Total Requests</p>
+                            <p className="text-xs text-surface-500 dark:text-surface-400">{t("Total Requests")}</p>
                         </div>
                     </div>
                 </div>
@@ -391,7 +392,7 @@ export default function AdminActivations() {
                                 : 'border-transparent text-surface-500 hover:text-surface-700 dark:hover:text-surface-300'
                         }`}
                     >
-                        Requests
+                        {t("Requests")}
                         {(stats?.pending_requests || 0) > 0 && (
                             <span className="ml-2 px-2 py-0.5 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 rounded-full text-xs">
                                 {stats?.pending_requests}
@@ -406,7 +407,7 @@ export default function AdminActivations() {
                                 : 'border-transparent text-surface-500 hover:text-surface-700 dark:hover:text-surface-300'
                         }`}
                     >
-                        Products
+                        {t("Products")}
                     </button>
                 </div>
             </div>
@@ -424,15 +425,15 @@ export default function AdminActivations() {
                             }}
                             className="px-3 py-2 border border-surface-200 dark:border-surface-700 rounded-lg bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100"
                         >
-                            <option value="all">All Status</option>
-                            <option value="pending">Pending</option>
-                            <option value="in_progress">In Progress</option>
-                            <option value="completed">Completed</option>
-                            <option value="rejected">Rejected</option>
+                            <option value="all">{t("All Status")}</option>
+                            <option value="pending">{t("Pending")}</option>
+                            <option value="in_progress">{t("In Progress")}</option>
+                            <option value="completed">{t("Completed")}</option>
+                            <option value="rejected">{t("Rejected")}</option>
                         </select>
                         <input
                             type="text"
-                            placeholder="Search by website..."
+                            placeholder={t("Search by website...")}
                             value={searchQuery}
                             onChange={(e) => {
                                 setSearchQuery(e.target.value);
@@ -447,19 +448,19 @@ export default function AdminActivations() {
                         {requests.length === 0 ? (
                             <div className="p-8 text-center text-surface-500 dark:text-surface-400">
                                 <Clock className="w-12 h-12 mx-auto text-surface-300 dark:text-surface-600 mb-3" />
-                                <p>No activation requests found</p>
+                                <p>{t("No activation requests found")}</p>
                             </div>
                         ) : (
                             <div className="overflow-x-auto">
                                 <table className="w-full">
                                     <thead>
                                         <tr className="border-b border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-800">
-                                            <th className="text-left py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">User</th>
-                                            <th className="text-left py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">Product</th>
-                                            <th className="text-left py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">Website</th>
-                                            <th className="text-left py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">Status</th>
-                                            <th className="text-left py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">Date</th>
-                                            <th className="text-right py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">Actions</th>
+                                            <th className="text-left py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">{t("User")}</th>
+                                            <th className="text-left py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">{t("Product")}</th>
+                                            <th className="text-left py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">{t("Website")}</th>
+                                            <th className="text-left py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">{t("Status")}</th>
+                                            <th className="text-left py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">{t("Date")}</th>
+                                            <th className="text-right py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">{t("Actions")}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -498,7 +499,7 @@ export default function AdminActivations() {
                                                     <StatusBadge status={request.status || 'pending'} />
                                                 </td>
                                                 <td className="py-3 px-4 text-sm text-surface-500 dark:text-surface-400">
-                                                    {request.created_at ? new Date(request.created_at).toLocaleDateString() : '-'}
+                                                    {request.created_at ? new Date(request.created_at).toLocaleDateString(locale) : '-'}
                                                 </td>
                                                 <td className="py-3 px-4 text-right">
                                                     <button
@@ -511,7 +512,7 @@ export default function AdminActivations() {
                                                         }}
                                                         className="px-3 py-1.5 bg-primary-500 hover:bg-primary-600 text-white text-sm rounded-lg transition-colors"
                                                     >
-                                                        {request.status === 'completed' || request.status === 'rejected' ? 'View' : 'Process'}
+                                                        {request.status === 'completed' || request.status === 'rejected' ? t("View") : t("Process")}
                                                     </button>
                                                 </td>
                                             </tr>
@@ -525,7 +526,7 @@ export default function AdminActivations() {
                         {requestsTotal > 20 && (
                             <div className="flex items-center justify-between p-4 border-t border-surface-200 dark:border-surface-700">
                                 <p className="text-sm text-surface-500 dark:text-surface-400">
-                                    Showing {(requestsPage - 1) * 20 + 1} to {Math.min(requestsPage * 20, requestsTotal)} of {requestsTotal}
+                                    {t("Showing")} {(requestsPage - 1) * 20 + 1} {t("to")} {Math.min(requestsPage * 20, requestsTotal)} {t("of")} {requestsTotal}
                                 </p>
                                 <div className="flex gap-2">
                                     <button
@@ -533,14 +534,14 @@ export default function AdminActivations() {
                                         disabled={requestsPage === 1}
                                         className="px-3 py-1 border border-surface-200 dark:border-surface-700 rounded-lg disabled:opacity-50"
                                     >
-                                        Previous
+                                        {t("Previous")}
                                     </button>
                                     <button
                                         onClick={() => setRequestsPage(p => p + 1)}
                                         disabled={requestsPage * 20 >= requestsTotal}
                                         className="px-3 py-1 border border-surface-200 dark:border-surface-700 rounded-lg disabled:opacity-50"
                                     >
-                                        Next
+                                        {t("Next")}
                                     </button>
                                 </div>
                             </div>
@@ -559,7 +560,7 @@ export default function AdminActivations() {
                             className="flex items-center gap-2 px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-lg transition-colors"
                         >
                             <Plus className="w-4 h-4" />
-                            Add Product
+                            {t("Add Product")}
                         </button>
                     )}
 
@@ -567,21 +568,21 @@ export default function AdminActivations() {
                     {(showProductForm || editingProduct) && (
                         <div className="bg-white dark:bg-surface-900 rounded-xl border border-surface-200 dark:border-surface-700 p-6">
                             <h3 className="text-lg font-semibold text-surface-900 dark:text-surface-100 mb-4">
-                                {editingProduct ? 'Edit Product' : 'New Product'}
+                                {editingProduct ? t("Edit Product") : t("New Product")}
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">Name</label>
+                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">{t("Name")}</label>
                                     <input
                                         type="text"
                                         value={productForm.name}
                                         onChange={(e) => setProductForm({ ...productForm, name: e.target.value })}
-                                        placeholder="e.g., Elementor Pro"
+                                        placeholder={t("e.g., Elementor Pro")}
                                         className="w-full px-3 py-2 border border-surface-200 dark:border-surface-700 rounded-lg bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">Type</label>
+                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">{t("Type")}</label>
                                     <select
                                         value={productForm.product_type}
                                         onChange={(e) => setProductForm({ ...productForm, product_type: e.target.value })}
@@ -593,7 +594,7 @@ export default function AdminActivations() {
                                     </select>
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">Monthly Limit</label>
+                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">{t("Monthly Limit")}</label>
                                     <input
                                         type="number"
                                         min="1"
@@ -603,38 +604,38 @@ export default function AdminActivations() {
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">Description</label>
+                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">{t("Description")}</label>
                                     <input
                                         type="text"
                                         value={productForm.description}
                                         onChange={(e) => setProductForm({ ...productForm, description: e.target.value })}
-                                        placeholder="Optional description"
+                                        placeholder={t("Optional description")}
                                         className="w-full px-3 py-2 border border-surface-200 dark:border-surface-700 rounded-lg bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100"
                                     />
                                 </div>
                                 <div className="md:col-span-2">
-                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">Instructions (shown to users)</label>
+                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">{t("Instructions (shown to users)")}</label>
                                     <textarea
                                         value={productForm.instructions}
                                         onChange={(e) => setProductForm({ ...productForm, instructions: e.target.value })}
-                                        placeholder="Instructions for users after activation..."
+                                        placeholder={t("Instructions for users after activation...")}
                                         rows={3}
                                         className="w-full px-3 py-2 border border-surface-200 dark:border-surface-700 rounded-lg bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100"
                                     />
                                 </div>
                                 <div className="md:col-span-2">
-                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">License Key</label>
+                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">{t("License Key")}</label>
                                     <input
                                         type="text"
                                         value={productForm.license_key}
                                         onChange={(e) => setProductForm({ ...productForm, license_key: e.target.value })}
-                                        placeholder="Product license key (shown to admins when processing requests)"
+                                        placeholder={t("Product license key (shown to admins when processing requests)")}
                                         className="w-full px-3 py-2 border border-surface-200 dark:border-surface-700 rounded-lg bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100 font-mono text-sm"
                                     />
                                 </div>
                                 <div className="md:col-span-2">
                                     <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">
-                                        Plugin/Theme File
+                                        {t("Plugin/Theme File")}
                                     </label>
                                     {(productForm.file_url || productFile) ? (
                                         <div className="flex items-center gap-3 p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
@@ -649,7 +650,7 @@ export default function AdminActivations() {
                                                     setProductForm({ ...productForm, file_url: '', file_name: '' });
                                                 }}
                                                 className="p-1 hover:bg-green-200 dark:hover:bg-green-800 rounded transition-colors text-green-600 dark:text-green-400"
-                                                title="Remove file"
+                                                title={t("Remove file")}
                                             >
                                                 <X className="w-4 h-4" />
                                             </button>
@@ -658,7 +659,7 @@ export default function AdminActivations() {
                                         <label className="flex items-center justify-center gap-2 p-4 border-2 border-dashed border-surface-300 dark:border-surface-600 rounded-lg cursor-pointer hover:border-primary-400 dark:hover:border-primary-500 hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors">
                                             <Upload className="w-5 h-5 text-surface-400" />
                                             <span className="text-sm text-surface-500 dark:text-surface-400">
-                                                Click to upload .zip file
+                                                {t("Click to upload .zip file")}
                                             </span>
                                             <input
                                                 type="file"
@@ -672,7 +673,7 @@ export default function AdminActivations() {
                                         </label>
                                     )}
                                     <p className="text-xs text-surface-400 dark:text-surface-500 mt-1">
-                                        Upload the plugin/theme zip file. Users can download it after submitting an activation request.
+                                        {t("Upload the plugin/theme zip file. Users can download it after submitting an activation request.")}
                                     </p>
                                 </div>
                             </div>
@@ -684,7 +685,7 @@ export default function AdminActivations() {
                                 >
                                     {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                                     {!saving && <Check className="w-4 h-4" />}
-                                    {uploading ? 'Uploading...' : saving ? 'Saving...' : editingProduct ? 'Update' : 'Create'}
+                                    {uploading ? t("Uploading...") : saving ? t("Saving...") : editingProduct ? t("Update") : t("Create")}
                                 </button>
                                 <button
                                     onClick={() => {
@@ -695,7 +696,7 @@ export default function AdminActivations() {
                                     className="flex items-center gap-2 px-4 py-2 bg-surface-100 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-lg hover:bg-surface-200 dark:hover:bg-surface-700 transition-colors"
                                 >
                                     <X className="w-4 h-4" />
-                                    Cancel
+                                    {t("Cancel")}
                                 </button>
                             </div>
                         </div>
@@ -706,8 +707,8 @@ export default function AdminActivations() {
                         {products.length === 0 ? (
                             <div className="p-8 text-center text-surface-500 dark:text-surface-400">
                                 <Package className="w-12 h-12 mx-auto text-surface-300 dark:text-surface-600 mb-3" />
-                                <p>No products yet</p>
-                                <p className="text-sm mt-1">Create your first product to start accepting activation requests</p>
+                                <p>{t("No products yet")}</p>
+                                <p className="text-sm mt-1">{t("Create your first product to start accepting activation requests")}</p>
                             </div>
                         ) : (
                             <ul className="divide-y divide-surface-100 dark:divide-surface-800">
@@ -731,14 +732,14 @@ export default function AdminActivations() {
                                                         {product.name}
                                                         {!product.is_active && (
                                                             <span className="px-2 py-0.5 bg-surface-100 dark:bg-surface-800 text-surface-500 text-xs rounded">
-                                                                Inactive
+                                                                {t("Inactive")}
                                                             </span>
                                                         )}
                                                     </p>
                                                     <p className="text-sm text-surface-500 dark:text-surface-400">
                                                         {PRODUCT_TYPES.find(t => t.value === product.product_type)?.label || product.product_type}
                                                         {' · '}
-                                                        {product.monthly_limit} activation{product.monthly_limit > 1 ? 's' : ''}/month
+                                                        {product.monthly_limit.toLocaleString(locale)} {product.monthly_limit === 1 ? t("activation per month") : t("activations per month")}
                                                     </p>
                                                 </div>
                                             </div>
@@ -751,19 +752,19 @@ export default function AdminActivations() {
                                                             : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-400 hover:bg-surface-200'
                                                     }`}
                                                 >
-                                                    {product.is_active ? 'Active' : 'Inactive'}
+                                                    {product.is_active ? t("Active") : t("Inactive")}
                                                 </button>
                                                 <button
                                                     onClick={() => startEditProduct(product)}
                                                     className="p-2 hover:bg-surface-100 dark:hover:bg-surface-700 rounded-lg transition-colors"
-                                                    title="Edit"
+                                                    title={t("Edit")}
                                                 >
                                                     <Edit2 className="w-4 h-4 text-surface-500 dark:text-surface-400" />
                                                 </button>
                                                 <button
                                                     onClick={() => handleDeleteProduct(product.id)}
                                                     className="p-2 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
-                                                    title="Delete"
+                                                    title={t("Delete")}
                                                 >
                                                     <Trash2 className="w-4 h-4 text-red-500 dark:text-red-400" />
                                                 </button>
@@ -784,7 +785,7 @@ export default function AdminActivations() {
                         <div className="p-6 border-b border-surface-200 dark:border-surface-700">
                             <div className="flex items-center justify-between">
                                 <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">
-                                    Process Activation Request
+                                    {t("Process Activation Request")}
                                 </h2>
                                 <button
                                     onClick={() => {
@@ -816,7 +817,7 @@ export default function AdminActivations() {
 
                             {/* Product */}
                             <div>
-                                <label className="block text-sm font-medium text-surface-500 dark:text-surface-400 mb-1">Product</label>
+                                <label className="block text-sm font-medium text-surface-500 dark:text-surface-400 mb-1">{t("Product")}</label>
                                 <p className="text-surface-900 dark:text-surface-100 font-medium">{selectedRequest.product?.name}</p>
                             </div>
 
@@ -826,7 +827,7 @@ export default function AdminActivations() {
                                     <div className="flex items-center justify-between">
                                         <span className="text-sm font-medium text-purple-800 dark:text-purple-400 flex items-center gap-2">
                                             <Key className="w-4 h-4" />
-                                            License Key
+                                            {t("License Key")}
                                         </span>
                                         <button
                                             onClick={() => {
@@ -835,10 +836,10 @@ export default function AdminActivations() {
                                                 setTimeout(() => setCopiedField(null), 2000);
                                             }}
                                             className="flex items-center gap-1.5 px-3 py-1.5 bg-purple-100 dark:bg-purple-900/30 hover:bg-purple-200 dark:hover:bg-purple-800 text-purple-700 dark:text-purple-300 rounded-lg text-sm font-medium transition-colors"
-                                            title="Copy license key"
+                                            title={t("Copy license key")}
                                         >
                                             {copiedField === 'license' ? <Check className="w-4 h-4 text-green-600" /> : <Copy className="w-4 h-4" />}
-                                            {copiedField === 'license' ? 'Copied!' : 'Copy'}
+                                            {copiedField === 'license' ? t("Copied!") : t("Copy")}
                                         </button>
                                     </div>
                                 </div>
@@ -846,7 +847,7 @@ export default function AdminActivations() {
 
                             {/* Website URL */}
                             <div>
-                                <label className="block text-sm font-medium text-surface-500 dark:text-surface-400 mb-1">Website URL</label>
+                                <label className="block text-sm font-medium text-surface-500 dark:text-surface-400 mb-1">{t("Website URL")}</label>
                                 <a
                                     href={selectedRequest.website_url}
                                     target="_blank"
@@ -862,11 +863,11 @@ export default function AdminActivations() {
                             <div className="p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
                                 <p className="text-sm font-medium text-yellow-800 dark:text-yellow-400 mb-3 flex items-center gap-2">
                                     <AlertCircle className="w-4 h-4" />
-                                    WordPress Credentials
+                                    {t("WordPress Credentials")}
                                 </p>
                                 <div className="space-y-2">
                                     <div className="flex items-center justify-between">
-                                        <span className="text-sm text-yellow-700 dark:text-yellow-500">Username:</span>
+                                        <span className="text-sm text-yellow-700 dark:text-yellow-500">{t("Username:")}</span>
                                         <div className="flex items-center gap-2">
                                             <code className="px-2 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-900 dark:text-yellow-300 rounded text-sm">
                                                 {selectedRequest.wp_username}
@@ -878,14 +879,14 @@ export default function AdminActivations() {
                                                     setTimeout(() => setCopiedField(null), 2000);
                                                 }}
                                                 className="p-1 hover:bg-yellow-200 dark:hover:bg-yellow-800 rounded transition-colors"
-                                                title="Copy username"
+                                                title={t("Copy username")}
                                             >
                                                 {copiedField === 'username' ? <Check className="w-4 h-4 text-green-600" /> : <Copy className="w-4 h-4" />}
                                             </button>
                                         </div>
                                     </div>
                                     <div className="flex items-center justify-between">
-                                        <span className="text-sm text-yellow-700 dark:text-yellow-500">Password:</span>
+                                        <span className="text-sm text-yellow-700 dark:text-yellow-500">{t("Password:")}</span>
                                         <div className="flex items-center gap-2">
                                             <code className="px-2 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-900 dark:text-yellow-300 rounded text-sm">
                                                 {showPassword ? selectedRequest.wp_password : '••••••••'}
@@ -897,14 +898,14 @@ export default function AdminActivations() {
                                                     setTimeout(() => setCopiedField(null), 2000);
                                                 }}
                                                 className="p-1 hover:bg-yellow-200 dark:hover:bg-yellow-800 rounded transition-colors"
-                                                title="Copy password"
+                                                title={t("Copy password")}
                                             >
                                                 {copiedField === 'password' ? <Check className="w-4 h-4 text-green-600" /> : <Copy className="w-4 h-4" />}
                                             </button>
                                             <button
                                                 onClick={() => setShowPassword(!showPassword)}
                                                 className="p-1 hover:bg-yellow-200 dark:hover:bg-yellow-800 rounded transition-colors"
-                                                title={showPassword ? 'Hide password' : 'Show password'}
+                                                title={showPassword ? t("Hide password") : t("Show password")}
                                             >
                                                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                                             </button>
@@ -916,7 +917,7 @@ export default function AdminActivations() {
                             {/* User Notes */}
                             {selectedRequest.notes && (
                                 <div>
-                                    <label className="block text-sm font-medium text-surface-500 dark:text-surface-400 mb-1">User Notes</label>
+                                    <label className="block text-sm font-medium text-surface-500 dark:text-surface-400 mb-1">{t("User Notes")}</label>
                                     <p className="text-surface-700 dark:text-surface-300 text-sm p-3 bg-surface-50 dark:bg-surface-800 rounded-lg">
                                         {selectedRequest.notes}
                                     </p>
@@ -927,26 +928,26 @@ export default function AdminActivations() {
                             {selectedRequest.status !== 'completed' && selectedRequest.status !== 'rejected' && (
                                 <>
                                     <div>
-                                        <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">Update Status</label>
+                                        <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">{t("Update Status")}</label>
                                         <select
                                             value={processForm.status}
                                             onChange={(e) => setProcessForm({ ...processForm, status: e.target.value as ActivationRequestStatus })}
                                             className="w-full px-3 py-2 border border-surface-200 dark:border-surface-700 rounded-lg bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100"
                                         >
-                                            <option value="in_progress">In Progress</option>
-                                            <option value="completed">Completed</option>
-                                            <option value="rejected">Rejected</option>
+                                            <option value="in_progress">{t("In Progress")}</option>
+                                            <option value="completed">{t("Completed")}</option>
+                                            <option value="rejected">{t("Rejected")}</option>
                                         </select>
                                     </div>
 
                                     <div>
                                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">
-                                            Admin Notes (visible to user)
+                                            {t("Admin Notes (visible to user)")}
                                         </label>
                                         <textarea
                                             value={processForm.admin_notes}
                                             onChange={(e) => setProcessForm({ ...processForm, admin_notes: e.target.value })}
-                                            placeholder="Add notes about the activation..."
+                                            placeholder={t("Add notes about the activation...")}
                                             rows={3}
                                             className="w-full px-3 py-2 border border-surface-200 dark:border-surface-700 rounded-lg bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100"
                                         />
@@ -957,7 +958,7 @@ export default function AdminActivations() {
                             {/* Show admin notes if already processed */}
                             {(selectedRequest.status === 'completed' || selectedRequest.status === 'rejected') && selectedRequest.admin_notes && (
                                 <div>
-                                    <label className="block text-sm font-medium text-surface-500 dark:text-surface-400 mb-1">Admin Notes</label>
+                                    <label className="block text-sm font-medium text-surface-500 dark:text-surface-400 mb-1">{t("Admin Notes")}</label>
                                     <p className="text-surface-700 dark:text-surface-300 text-sm p-3 bg-surface-50 dark:bg-surface-800 rounded-lg">
                                         {selectedRequest.admin_notes}
                                     </p>
@@ -975,7 +976,7 @@ export default function AdminActivations() {
                                     }}
                                     className="px-4 py-2 text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
                                 >
-                                    Cancel
+                                    {t("Cancel")}
                                 </button>
                                 <button
                                     onClick={handleProcessRequest}
@@ -987,7 +988,7 @@ export default function AdminActivations() {
                                     ) : (
                                         <Check className="w-4 h-4" />
                                     )}
-                                    {processing ? 'Processing...' : 'Update Status'}
+                                    {processing ? t("Processing...") : t("Update Status")}
                                 </button>
                             </div>
                         )}

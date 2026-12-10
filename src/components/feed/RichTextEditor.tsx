@@ -1,8 +1,21 @@
+import { t } from '@/lib/locale';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import DOMPurify, { type Config } from 'dompurify';
 import type { EmojiClickData } from 'emoji-picker-react';
-import { Theme } from 'emoji-picker-react';
+import { Categories, Theme } from 'emoji-picker-react';
 import { Bold, Italic, Link, List, ListOrdered, Smile, Underline } from 'lucide-react';
+
+const emojiCategories = [
+    { category: Categories.SUGGESTED, name: 'Usados recientemente' },
+    { category: Categories.SMILEYS_PEOPLE, name: 'Caras y personas' },
+    { category: Categories.ANIMALS_NATURE, name: 'Animales y naturaleza' },
+    { category: Categories.FOOD_DRINK, name: 'Comida y bebida' },
+    { category: Categories.TRAVEL_PLACES, name: 'Viajes y lugares' },
+    { category: Categories.ACTIVITIES, name: 'Actividades' },
+    { category: Categories.OBJECTS, name: 'Objetos' },
+    { category: Categories.SYMBOLS, name: 'Símbolos' },
+    { category: Categories.FLAGS, name: 'Banderas' },
+];
 
 const EmojiPicker = lazy(() => import('emoji-picker-react'));
 
@@ -52,7 +65,7 @@ export default function RichTextEditor({ value, onChange, placeholder, className
             if (!['https:', 'http:'].includes(parsed.protocol)) throw new Error();
             runCommand('createLink', parsed.toString());
         } catch {
-            window.alert('Please enter a valid HTTP or HTTPS URL.');
+            window.alert(t("Please enter a valid HTTP or HTTPS URL."));
         }
     };
 
@@ -64,12 +77,12 @@ export default function RichTextEditor({ value, onChange, placeholder, className
     };
 
     const tools = [
-        { label: 'Bold', icon: Bold, action: () => runCommand('bold') },
-        { label: 'Italic', icon: Italic, action: () => runCommand('italic') },
-        { label: 'Underline', icon: Underline, action: () => runCommand('underline') },
-        { label: 'Bulleted list', icon: List, action: () => runCommand('insertUnorderedList') },
-        { label: 'Numbered list', icon: ListOrdered, action: () => runCommand('insertOrderedList') },
-        { label: 'Link', icon: Link, action: addLink },
+        { label: t("Bold"), icon: Bold, action: () => runCommand('bold') },
+        { label: t("Italic"), icon: Italic, action: () => runCommand('italic') },
+        { label: t("Underline"), icon: Underline, action: () => runCommand('underline') },
+        { label: t("Bulleted list"), icon: List, action: () => runCommand('insertUnorderedList') },
+        { label: t("Numbered list"), icon: ListOrdered, action: () => runCommand('insertOrderedList') },
+        { label: t("Link"), icon: Link, action: addLink },
     ];
 
     return (
@@ -81,15 +94,23 @@ export default function RichTextEditor({ value, onChange, placeholder, className
                     </button>
                 ))}
             </div>
-            <button type="button" onClick={() => setShowEmojiPicker(!showEmojiPicker)} className="absolute top-2 right-2 z-10 p-2 rounded hover:bg-surface-200 dark:hover:bg-surface-700" title="Add emoji" aria-label="Add emoji">
+            <button type="button" onClick={() => setShowEmojiPicker(!showEmojiPicker)} className="absolute top-2 right-2 z-10 p-2 rounded hover:bg-surface-200 dark:hover:bg-surface-700" title={t("Add emoji")} aria-label={t("Add emoji")}>
                 <Smile className="w-5 h-5 text-surface-500 dark:text-surface-400" />
             </button>
             {showEmojiPicker && (
                 <>
-                    <button type="button" aria-label="Close emoji picker" className="fixed inset-0 z-20 cursor-default" onClick={() => setShowEmojiPicker(false)} />
+                    <button type="button" aria-label={t("Close emoji picker")} className="fixed inset-0 z-20 cursor-default" onClick={() => setShowEmojiPicker(false)} />
                     <div className="absolute top-12 right-2 z-30">
                         <Suspense fallback={<div className="w-[350px] h-[400px] animate-pulse bg-surface-100 dark:bg-surface-800 rounded-lg" />}>
-                            <EmojiPicker onEmojiClick={handleEmojiClick} autoFocusSearch={false} theme={document.documentElement.classList.contains('dark') ? Theme.DARK : Theme.LIGHT} />
+                            <EmojiPicker
+                                onEmojiClick={handleEmojiClick}
+                                autoFocusSearch={false}
+                                searchPlaceholder="Buscá un emoji"
+                                searchClearButtonLabel="Borrar búsqueda"
+                                categories={emojiCategories}
+                                previewConfig={{ defaultCaption: 'Elegí un emoji' }}
+                                theme={document.documentElement.classList.contains('dark') ? Theme.DARK : Theme.LIGHT}
+                            />
                         </Suspense>
                     </div>
                 </>

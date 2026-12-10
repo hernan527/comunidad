@@ -1,3 +1,4 @@
+import { t } from '@/lib/locale';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Loader2 } from 'lucide-react';
 import { searchUsers, SearchResultUser } from '@/services/search';
@@ -70,7 +71,7 @@ export default function MentionDropdown({ query, onSelect, onClose }: MentionDro
                 </div>
             ) : results.length === 0 ? (
                 <div className="p-3 text-sm text-surface-500 dark:text-surface-400 text-center">
-                    No users found
+                    {t("No users found")}
                 </div>
             ) : (
                 <div className="py-1 max-h-48 overflow-y-auto">

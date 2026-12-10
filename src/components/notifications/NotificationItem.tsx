@@ -1,4 +1,4 @@
-import { formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow } from '@/lib/locale';
 import { MessageSquare, Heart, Mail, UserPlus, Users, AtSign, UserCheck, Bell, Reply } from 'lucide-react';
 import type { Notification } from '../../types/database';
 import { getNotificationIconInfo } from '../../services/notification';

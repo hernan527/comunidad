@@ -1,3 +1,4 @@
+import { t } from '@/lib/locale';
 import { useState, useEffect, useMemo } from 'react';
 import { Search, Loader2, X } from 'lucide-react';
 import { searchUsers } from '../../services/message';
@@ -101,7 +102,7 @@ export default function UserSearchInput({ onUserSelect, placeholder = 'Search us
               </div>
             ) : results.length === 0 ? (
               <div className="p-8 text-center text-sm text-surface-500">
-                {query.length < 2 ? 'Type at least 2 characters to search' : 'No users found'}
+                {query.length < 2 ? t("Type at least 2 characters to search") : t("No users found")}
               </div>
             ) : (
               <div className="py-1">

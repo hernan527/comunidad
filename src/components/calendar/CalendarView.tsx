@@ -1,7 +1,7 @@
+import { dateLocale, locale } from '@/lib/locale';
 import { Calendar as BigCalendar, dateFnsLocalizer } from 'react-big-calendar';
 import type { View } from 'react-big-calendar';
 import { format, parse, startOfWeek, getDay } from 'date-fns';
-import { enUS } from 'date-fns/locale';
 import { useState } from 'react';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import type { CalendarEvent, EventWithDetails } from '../../types';
@@ -16,7 +16,7 @@ const localizer = dateFnsLocalizer({
     parse,
     startOfWeek,
     getDay,
-    locales: { 'en-US': enUS },
+    locales: { [locale]: dateLocale },
 });
 
 interface CalendarViewProps {
@@ -264,6 +264,14 @@ export default function CalendarView({ events, onCreateEvent, onRefresh }: Calen
             `}</style>
             <BigCalendar
                 localizer={localizer}
+                culture={locale}
+                messages={{
+                    date: 'Fecha', time: 'Hora', event: 'Evento', allDay: 'Todo el día',
+                    week: 'Semana', work_week: 'Semana laboral', day: 'Día', month: 'Mes', agenda: 'Agenda',
+                    previous: 'Anterior', next: 'Siguiente', today: 'Hoy', yesterday: 'Ayer',
+                    tomorrow: 'Mañana', noEventsInRange: 'No hay eventos en este período.',
+                    showMore: (count) => `+${count.toLocaleString(locale)} más`,
+                }}
                 events={calendarEvents}
                 startAccessor="start"
                 endAccessor="end"
