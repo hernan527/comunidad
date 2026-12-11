@@ -17,7 +17,6 @@ build/
 # Environment files (contain secrets — NEVER commit these)
 # =============================================================================
 .env
-.env.local
 .env.dokploy
 .env.*.local
 .env.backup
